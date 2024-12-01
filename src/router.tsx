@@ -44,13 +44,17 @@ const router = createBrowserRouter([
       const AppShell = await import('./components/app-shell')
       return { Component: AppShell.default }
     },
-    errorElement: <GeneralError />,
+    // errorElement: <GeneralError />,
     children: [
       {
         index: true,
         lazy: async () => ({
           Component: (await import('./pages/dashboard')).default,
         }),
+      },
+      {
+        path: 'concursos',
+        lazy: async () => ({ Component: (await import('@/pages/concursos')).default})
       },
       {
         path: 'tasks',

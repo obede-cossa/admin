@@ -21,6 +21,7 @@ import {
   IconUserShield,
   IconUsers,
   IconLock,
+  IconFileSignal
 } from '@tabler/icons-react'
 
 export interface NavLink {
@@ -41,6 +42,11 @@ export const sidelinks: SideLink[] = [
     href: '/',
     icon: <IconLayoutDashboard size={18} />,
   },
+  {
+    title: "Concursos",
+    href: "/concursos",
+    icon: <IconFileSignal size={18}/>
+  },  
   {
     title: 'Tasks',
     label: '3',

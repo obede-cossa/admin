@@ -56,18 +56,18 @@ const router = createBrowserRouter([
         path: 'concursos',
         lazy: async () => ({ Component: (await import('@/pages/concursos')).default})
       },
-      {
-        path: 'tasks',
-        lazy: async () => ({
-          Component: (await import('@/pages/tasks')).default,
-        }),
-      },
-      {
-        path: 'chats',
-        lazy: async () => ({
-          Component: (await import('@/pages/chats')).default,
-        }),
-      },
+      // {
+      //   path: 'tasks',
+      //   lazy: async () => ({
+      //     Component: (await import('@/pages/tasks')).default,
+      //   }),
+      // },
+      // {
+      //   path: 'chats',
+      //   lazy: async () => ({
+      //     Component: (await import('@/pages/chats')).default,
+      //   }),
+      // },
       {
         path: 'apps',
         lazy: async () => ({

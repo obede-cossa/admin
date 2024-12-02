@@ -32,7 +32,7 @@ function ConcursosPage() {
 
         <Tabs
           orientation='vertical'
-          defaultValue='create'
+          defaultValue='all'
           className='space-y-4'
         >
           <div className='w-full overflow-x-auto pb-2'>

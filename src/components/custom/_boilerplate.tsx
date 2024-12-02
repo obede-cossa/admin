@@ -19,7 +19,6 @@ import {
   codeBlockPlugin,
   codeMirrorPlugin,
   sandpackPlugin,
-  KitchenSinkToolbar,
   BlockTypeSelect,
   BoldItalicUnderlineToggles,
   UndoRedo,

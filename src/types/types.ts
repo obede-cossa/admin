@@ -47,7 +47,8 @@ export interface Concurso {
     novo?: boolean;
     isLimited?: boolean;
     categoria_id?: string; // Change type as needed (could be number)
-    categoria?: Categoria
+    categoria?: Categoria;
+    tipoConcurso?: "Público" | "Privado"
 }
 
 // Response type for individual Concurso preview Object

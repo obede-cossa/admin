@@ -20,7 +20,17 @@ import {
   codeMirrorPlugin,
   sandpackPlugin,
   KitchenSinkToolbar,
+  BlockTypeSelect,
+  BoldItalicUnderlineToggles,
+  UndoRedo,
+  InsertThematicBreak,
+  ListsToggle,
+  InsertTable,
+  CreateLink,
+  InsertImage,
+
 } from '@mdxeditor/editor'
+import '@mdxeditor/editor/style.css'
 import dataCode from '@/assets/dataCode.ts?raw'
 
 const defaultSnippetContent = `
@@ -124,7 +134,19 @@ export const YoutubeDirectiveDescriptor: DirectiveDescriptor<YoutubeDirectiveNod
 }
 
 export const ALL_PLUGINS = [
-  toolbarPlugin({ toolbarContents: () => <KitchenSinkToolbar  /> }),
+  toolbarPlugin({ toolbarContents: () => (
+  <>
+      <UndoRedo/>
+      <BlockTypeSelect/>
+      <BoldItalicUnderlineToggles/>
+      <InsertThematicBreak/>
+      <ListsToggle/>
+      <InsertTable/>
+      <CreateLink/>
+      <InsertImage/>
+
+  </>
+  ) }),
   listsPlugin(),
   quotePlugin(),
   headingsPlugin({ allowedHeadingLevels: [1, 2, 3, 4] }),

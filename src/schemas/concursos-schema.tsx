@@ -6,31 +6,23 @@ export const concursosSchema = z
     titulo: z.string().min(1, "O título é obrigatório"), // Input
     conteudo: z.string().min(1, "O conteúdo é obrigatório"), // Markdown text editor
     img: z.union([
-      z.string().url("Deve ser um link válido"), // Write link
-      z.instanceof(File).optional(), // File Selector
-    ]).optional(), // File Selector or link
-    hasGarantiaBancaria: z.boolean(), // Checkbox/Switch
-    tipoConcurso: z.enum(["Públicos", "Privados"]),
-    valorGarantiaBancaria: z.number().optional(), // Input Number
+      z.string(),  // For string (URL, for example)
+      z.instanceof(File).optional(),  // For File input
+    ]).optional(),
+    tipoConcurso: z.enum(["Público", "Privado"]),
+    valorGarantiaBancaria: z.string().optional(), // Input Number
+    moedaGarantia: z.string().optional(),
     concorrentesElegiveis: z.string().optional(), // Textarea
     tipoProduto: z.string().min(1, "O tipo de produto é obrigatório"), // Input
-    isLimited: z.boolean(), // Checkbox or Switch
+    isLimited: z.boolean().default(false).optional(), // Checkbox or Switch
     categoria: z.string().min(1, "A categoria é obrigatória"), // Dropdown
     dataPublicacao: z.date(), // DatePicker
     dataTermino: z.date(), // DatePicker
-    valorCaderno: z.number().optional(), // Input Number
+    valorCaderno: z.string().optional(), // Input Number
     referencia: z.string().min(1, "A referência é obrigatória"), // Input
-    lote: z.string().optional(), // Input
+    lote: z.string(), // Input
   })
   .superRefine((data, ctx) => {
-    // Validate valorGarantiaBancaria when hasGarantiaBancaria is true
-    if (data.hasGarantiaBancaria && data.valorGarantiaBancaria == null) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["valorGarantiaBancaria"],
-        message: "O valor da garantia bancária é obrigatório quando há garantia bancária",
-      });
-    }
 
     // Validate dataTermino > dataPublicacao
     if (data.dataTermino <= data.dataPublicacao) {

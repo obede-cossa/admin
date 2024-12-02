@@ -16,8 +16,8 @@
  * lote - input
  */
 
-// import TextEditor from "@/components/custom/text-editor"
-import { InputDatePicker } from '@/components/custom/datepicker'
+import { format } from 'date-fns'
+import { Button } from '@/components/custom/button'
 import {TextEditor} from '@/components/custom/text-editor'
 import { Checkbox } from '@/components/ui/checkbox'
 import {
@@ -39,23 +39,41 @@ import {
 } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
 import { Textarea } from '@/components/ui/textarea'
-import { concursosSchema } from '@/schemas/concursos-schema'
+import { concursosSchema, FormData } from '@/schemas/concursos-schema'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { ChevronDown } from 'lucide-react'
-import { useForm } from 'react-hook-form'
+import { CalendarIcon, ChevronDown, InfoIcon, PlusCircleIcon } from 'lucide-react'
+import { Controller, useForm } from 'react-hook-form'
+import ImageInserter from './custom/ImageInserter'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { Calendar } from '@/components/ui/calendar'
+import { cn } from '@/lib/utils'
+import Loader from '@/components/loader'
+import { useEffect } from 'react'
 
-const empresas = ['Empresa A', 'Empresa B', 'Empresa C']
 
 function Create() {
-  const form = useForm({
+  const form = useForm<FormData>({
     resolver: zodResolver(concursosSchema),
+    defaultValues: {
+      titulo: "Concurso Empresarial",
+      empresa: "Empresa A"
+    }
   })
 
-  function onSubmit() {}
+useEffect(()=>{
+  console.log(form.formState.errors)
+}, [form.formState])
+
+  function onSubmit() {
+    console.log(form.getValues())
+  }
   return (
     <div className='mx-auto max-w-3xl'>
-      <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)}>
+      <Form 
+      {...form}
+
+      >
+        <form onSubmit={form.handleSubmit(onSubmit)} onError={(e)=>console.log(e)}>
           <FormField
             control={form.control}
             name='titulo'
@@ -80,26 +98,15 @@ function Create() {
             name='empresa'
             render={({ field }) => (
               <FormItem className='my-2 md:w-full'>
-                <Label className='text-lg' htmlFor='empresa'>
+                <FormLabel className='text-lg' htmlFor='empresa'>
                   Empresa
-                </Label>
-                <Select
-                  {...field}
-                  onValueChange={(value) =>
-                    form.register('empresa').onChange({ target: { value } })
-                  }
-                >
-                  <SelectTrigger>
-                    <SelectValue placeholder='Select a company' />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {empresas.map((empresa) => (
-                      <SelectItem key={empresa} value={empresa}>
-                        {empresa}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                </FormLabel>
+                <Input
+                    placeholder='....'
+                    type='text'
+                    {...field}
+                  />
+                <FormMessage />
               </FormItem>
             )}
           />
@@ -112,25 +119,23 @@ function Create() {
               name='tipoConcurso'
               render={({ field }) => (
                 <FormItem className='my-2 max-w-64 md:w-full'>
-                  <Label className='' htmlFor='tipoConcurso'>
+                  <FormLabel className='' htmlFor='tipoConcurso'>
                     Tipo De Concurso
-                  </Label>
+                  </FormLabel>
                   <Select
-                    {...field}
-                    onValueChange={(value) =>
-                      form
-                        .register('tipoConcurso')
-                        .onChange({ target: { value } })
-                    }
+                    onValueChange={field.onChange} defaultValue={field.value}
                   >
-                    <SelectTrigger>
-                      <SelectValue placeholder='Selecione o tipo de concurso' />
-                    </SelectTrigger>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder='Selecione o tipo de concurso' />
+                      </SelectTrigger>
+                    </FormControl>
                     <SelectContent>
                       <SelectItem value='Público'>Público</SelectItem>
                       <SelectItem value='Privado'>Privado</SelectItem>
                     </SelectContent>
                   </Select>
+                  <FormMessage/>
                 </FormItem>
               )}
             />
@@ -141,18 +146,17 @@ function Create() {
               name='categoria'
               render={({ field }) => (
                 <FormItem className='my-2 max-w-64 md:w-full'>
-                  <Label className='' htmlFor='categoria'>
+                  <FormLabel className='' htmlFor='categoria'>
                     Categoria
-                  </Label>
+                  </FormLabel>
                   <Select
-                    {...field}
-                    onValueChange={(value) =>
-                      form.register('categoria').onChange({ target: { value } })
-                    }
+                    onValueChange={field.onChange} defaultValue={field.value}
                   >
-                    <SelectTrigger>
-                      <SelectValue placeholder='Selecione a categoria do concurso' />
-                    </SelectTrigger>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder='Selecione a categoria do concurso' />
+                      </SelectTrigger>
+                    </FormControl>
                     <SelectContent>
                       <SelectItem value='Público'>Saúde</SelectItem>
                       <SelectItem value='Privado'>Desporto</SelectItem>
@@ -178,87 +182,61 @@ function Create() {
               )}
             />
 
-
             <FormField
               control={form.control}
               name='isLimited'
               render={({ field }) => (
                 <FormItem className='my-2 max-w-64 md:w-full'>
                   <FormControl>
-                    
-                  <div className="flex items-start gap-2">
-                    <Checkbox {...field} id="checkbox-10" aria-describedby="checkbox-10-description" />
-                    <div className="grid grow gap-2">
-                        <Label htmlFor="checkbox-10">
-                        É limitado{" "}
-
-                        </Label>
-                        <p id="checkbox-08-description" className="text-xs text-muted-foreground">
-                        Concursos limitados têm ...
+                    <div className='flex items-start gap-2'>
+                      
+                      <FormControl>
+                        <Checkbox
+                          checked={field.value}
+                          onCheckedChange={field.onChange}
+                        />
+                      </FormControl>
+                      <div className='grid grow gap-2'>
+                        <FormLabel htmlFor='checkbox-10'>É limitado </FormLabel>
+                        <p
+                          id='checkbox-08-description'
+                          className='text-xs text-muted-foreground'
+                        >
+                          Concursos limitados têm ...
                         </p>
+                      </div>
                     </div>
-                    </div>
-
-
-
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
-
           </div>
-
-
-
           <Separator />
 
-          <div className='flex flex-col gap-8 p-6 md:flex-row'>
-            <div className='h-96 w-96'>
-              <img
-                src='/images/placeholder.svg'
-                alt='Image do Concurso'
-                className='h-full w-full object-cover'
-              />
-            </div>
-            <div>
-              <FormField
-                control={form.control}
-                name='img'
-                render={({ field }) => (
-                  <FormItem className='my-2 max-w-64 md:w-full'>
-                    <FormLabel className=''>Insira uma imagem:</FormLabel>
-                    <FormControl>
-                      <Input type='file' className='' {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <Separator />
-
-              <FormField
-                control={form.control}
-                name='img'
-                render={({ field }) => (
-                  <FormItem className='my-2 max-w-64 md:w-full'>
-                    <FormLabel className=''>URL:</FormLabel>
-                    <FormControl>
-                      <Input type='text' className='' {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
-          </div>
+          <ImageInserter form={form} />
 
           <Separator />
 
           <div className='my-8'>
             <h3 className='text-lg font-bold'>Detalhes: </h3>
-            <TextEditor />
+            <FormField
+              control={form.control}
+              name='conteudo'
+              render={({field})=>(
+                <FormItem>
+                  <FormControl>
+                    <TextEditor 
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      ref={field.ref}
+                      value={field.value}
+                    />
+                  </FormControl>
+                  <FormMessage/>
+                </FormItem>
+              )}
+            />
           </div>
 
           <FormField
@@ -273,46 +251,106 @@ function Create() {
                   <Textarea
                     id='concorrentesElegiveis'
                     className='border-transparent bg-muted shadow-none'
-                    placeholder='Leave a comment'
+                    placeholder='Indica os concorrentes elegíveis'
                     {...field}
-                  />
+                    />
                 </FormControl>
 
                 <FormMessage />
               </FormItem>
             )}
-          />
+            />
 
           <Separator />
 
-          <div className='my-4 flex items-center justify-start gap-20'>
-            <FormField
-              control={form.control}
-              name='dataPublicacao'
-              render={({ field }) => (
-                <FormItem className='my-2 max-w-64 md:w-full'>
-                  <FormLabel className='text-lg'>Data da Publicação</FormLabel>
-                  <FormControl>
-                    <InputDatePicker {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+          <div className='my-8 flex items-center justify-evenly flex-wrap'>
 
-            <FormField
-              control={form.control}
-              name='dataTermino'
-              render={({ field }) => (
-                <FormItem className='my-2 max-w-64 md:w-full'>
-                  <FormLabel className='text-lg'>Data do Termino</FormLabel>
-                  <FormControl>
-                    <InputDatePicker {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+          <FormField
+            control={form.control}
+            name='dataPublicacao'
+            render={({ field }) => (
+              <FormItem className="flex flex-col">
+                <FormLabel>Data de Publicação</FormLabel>
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <FormControl>
+                      <Button
+                        variant={"outline"}
+                        className={cn(
+                          "w-[240px] pl-3 text-left font-normal",
+                          !field.value && "text-muted-foreground"
+                        )}
+                      >
+                        {field.value ? (
+                          format(field.value, "PPP")
+                        ) : (
+                          <span>Pick a date</span>
+                        )}
+                        <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                      </Button>
+                    </FormControl>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-auto p-0" align="start">
+                    <Calendar
+                      mode="single"
+                      selected={field.value}
+                      onSelect={field.onChange}
+                      disabled={(date) =>
+                        date > new Date() || date < new Date("1900-01-01")
+                      }
+                      initialFocus
+                    />
+                  </PopoverContent>
+                </Popover>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+
+
+          <FormField
+            control={form.control}
+            name='dataTermino'
+            render={({ field }) => (
+              <FormItem className="flex flex-col">
+                <FormLabel>Data de Término</FormLabel>
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <FormControl>
+                      <Button
+                        variant={"outline"}
+                        className={cn(
+                          "w-[240px] pl-3 text-left font-normal",
+                          !field.value && "text-muted-foreground"
+                        )}
+                      >
+                        {field.value ? (
+                          format(field.value, "PPP")
+                        ) : (
+                          <span>Pick a date</span>
+                        )}
+                        <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                      </Button>
+                    </FormControl>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-auto p-0" align="start">
+                    <Calendar
+                      mode="single"
+                      selected={field.value}
+                      onSelect={field.onChange}
+                      disabled={(date) =>
+                        date > new Date() || date < new Date("1900-01-01")
+                      }
+                      initialFocus
+                    />
+                  </PopoverContent>
+                </Popover>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
           </div>
 
           <Separator />
@@ -339,7 +377,7 @@ function Create() {
 
             <FormField
               control={form.control}
-              name='Lote'
+              name='lote'
               render={({ field }) => (
                 <FormItem className='my-2 md:w-full'>
                   <FormLabel className='text-lg'>Lote:</FormLabel>
@@ -359,7 +397,7 @@ function Create() {
 
           <FormField
             control={form.control}
-            name='garantiaBancaria'
+            name='valorGarantiaBancaria'
             render={({ field }) => (
               <FormItem className='my-4 md:w-full'>
                 <FormLabel className='text-lg'>Garantia Bancária</FormLabel>
@@ -376,6 +414,9 @@ function Create() {
                       <select
                         className='peer inline-flex h-full appearance-none items-center rounded-none rounded-e-lg border border-input bg-background pe-8 ps-3 text-sm text-muted-foreground transition-shadow hover:bg-accent hover:text-accent-foreground focus:z-10 focus-visible:border-ring focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/20 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50'
                         aria-label='Moeda de Garantia'
+                        onChange={(e)=>{
+                          form.setValue("moedaGarantia", e.target.value)
+                        }}
                       >
                         <option>MZN</option>
                         <option>USD</option>
@@ -397,25 +438,37 @@ function Create() {
             )}
           />
 
-        <FormField
+          <FormField
             control={form.control}
             name='valorCaderno'
             render={({ field }) => (
               <FormItem className='my-4 md:w-full'>
-                <FormLabel className='text-lg'>Valor do Caderno de Encargos:</FormLabel>
+                <FormLabel className='text-lg'>
+                  Valor do Caderno de Encargos:
+                </FormLabel>
                 <FormControl>
-                  <Input
-                    placeholder=''
-                    type='number'
-                    className=''
-                    {...field}
-                  />
+                  <Input placeholder='' type='number' className='' {...field}  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
             )}
-          />
+          /> 
 
+          <div className='my-8 flex items-end gap-4 flex-col'>
+            <Button type='submit' size='lg' className='flex items-center gap-4'>
+              {form.formState.isLoading ? <Loader/> : <>
+                <PlusCircleIcon />
+                Criar Concurso
+              </>}
+            </Button>
+                          
+            {form.formState.errors.root && (
+              <div className="text-red-700 w-full text-center py-1 font-bold flex items-center justify-center gap-2">
+                {form.formState.errors.root?.message} <InfoIcon/>
+              </div>
+            )}
+
+          </div>
         </form>
       </Form>
     </div>

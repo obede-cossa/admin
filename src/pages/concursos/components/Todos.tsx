@@ -4,6 +4,7 @@ import concursos, { Fields } from "./table/data/concursos"
 import { ErrorProps } from "@/types/types"
 import { Dispatch, SetStateAction, useEffect, useState, useCallback } from "react"
 import { ConcursoSchema } from "./table/schemas/schema"
+import SearchTable from "./table/Search-Table"
 
 function Todos() {
   const [error, setError]: [ErrorProps, Dispatch<SetStateAction<ErrorProps>>] =
@@ -76,6 +77,12 @@ function Todos() {
           pageDetails={pageDetails}
           setPageDetails={setPageDetails}
         />
+      </div>
+      <div className="mt-4">
+        <h2 className="text-lg font-bold">Pesquisa</h2>
+      </div>
+      <div className='-mx-4 flex-1 overflow-auto px-4 py-1 lg:flex-row lg:space-x-12 lg:space-y-0'>
+        <SearchTable/>
       </div>
     </>
   )

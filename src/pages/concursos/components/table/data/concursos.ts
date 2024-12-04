@@ -1,5 +1,5 @@
 import getConcursos from "@/services/concursos/get-concursos";
-import { Concurso, ErrorProps } from "@/types/types";
+import { Concurso, ConcursoFilters, ErrorProps } from "@/types/types";
 import { Dispatch, SetStateAction } from "react";
 import { ConcursoSchema } from "../schemas/schema";
 
@@ -15,7 +15,7 @@ interface ReturnType{
   fields: Fields
 }
 
- const concursos = async ({ setError, page = 1, perPage = 10 }: { setError: Dispatch<SetStateAction<ErrorProps>>, page: number, perPage: number }): Promise<ReturnType>=> {
+ const concursos = async ({ setError, page = 1, perPage = 10, search }: { setError: Dispatch<SetStateAction<ErrorProps>>, page: number, perPage: number,   search?: ConcursoFilters }): Promise<ReturnType>=> {
     const returnFields = "id,titulo,empresa,valorGarantiaBancaria,moedaGarantia,categoria,dataPublicacao,dataTermino,valorCaderno,referencia,lote,type";
 
     const res = await getConcursos(
@@ -23,7 +23,8 @@ interface ReturnType{
         useCache: true,
         returnFields,
         limit: perPage,
-        page
+        page,
+        ...search
       },
       {
         fetchError: "Erro ao buscar concursos",

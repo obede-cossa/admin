@@ -17,6 +17,9 @@ export interface ConcursoFilters {
     title?: string;
     useCache?: boolean;
     page?: number;
+    titulo?: string;
+    conteudo?: string;
+    type?: string;
 }
 
 // Response type for individual Concurso object

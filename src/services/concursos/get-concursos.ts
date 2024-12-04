@@ -33,6 +33,9 @@ export default async function getConcursos({
     title,
     useCache = true,
     page = 1,
+    titulo,
+    conteudo,
+    type,
     returnFields = DEFAULT_RETURN_FIELDS.join(',')
 }: ConcursoFilters & { returnFields?: string }, err : ErrorDef) {
 
@@ -51,8 +54,13 @@ export default async function getConcursos({
         interval,
         valorCadernoEncargo,
         title,
+        titulo,
+        conteudo,
+        type,    
         returnFields
+
     })}`;
+    console.log(cacheKey)
     // Try to get data from cache only if useCache is true
     let cachedData = null;
     if (useCache) {
@@ -77,11 +85,13 @@ export default async function getConcursos({
         if (interval?.dateStart) params["interval[dateStart]"] = interval?.dateStart;
         if (interval?.dateEnd) params["interval[dateEnd]"] = interval?.dateEnd;
         if (valorCadernoEncargo !== null && valorCadernoEncargo !== undefined) params.valorCadernoEncargo = valorCadernoEncargo;
-        if (title) params.title = title;
+        if (titulo) params.titulo = titulo;
         if (page) params.page = page;
         if (minValorGarantia) params.minValorGarantia = minValorGarantia;
         if (maxValorGarantia) params.maxValorGarantia = maxValorGarantia; 
-
+        if(conteudo) params.conteudo = conteudo;
+        if(type) params.type = type;
+    
 
         // Make the Axios GET request with the params object
         const response = await axios.get("/api/concursos/index", { params });

@@ -8,19 +8,20 @@ export const concursosSchema = z
     img: z.union([
       z.string(),  // For string (URL, for example)
       z.instanceof(File).optional(),  // For File input
-    ]).optional(),
-    tipoConcurso: z.enum(["Público", "Privado"]),
+    ]),
+    type: z.enum(["Público", "Privado"]),
     valorGarantiaBancaria: z.string().optional(), // Input Number
     moedaGarantia: z.string().optional(),
     concorrentesElegiveis: z.string().optional(), // Textarea
-    tipoProduto: z.string().min(1, "O tipo de produto é obrigatório"), // Input
+    tipoProduto: z.string().min(1, "O Objecto do Concurso é obrigatório"), // Input
     isLimited: z.boolean().default(false).optional(), // Checkbox or Switch
     categoria: z.string().min(1, "A categoria é obrigatória"), // Dropdown
     dataPublicacao: z.date(), // DatePicker
     dataTermino: z.date(), // DatePicker
-    valorCaderno: z.string().optional(), // Input Number
+    valorCaderno: z.string(), // Input Number
     referencia: z.string().min(1, "A referência é obrigatória"), // Input
     lote: z.string(), // Input
+    novo: z.boolean().optional()
   })
   .superRefine((data, ctx) => {
 
@@ -35,4 +36,4 @@ export const concursosSchema = z
   });
 
 // Export the inferred TypeScript type
-export type FormData = z.infer<typeof concursosSchema>;
+export type FormDataConcurso = z.infer<typeof concursosSchema>;

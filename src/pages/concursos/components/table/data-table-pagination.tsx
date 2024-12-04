@@ -14,13 +14,19 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { Fields } from './data/concursos'
+import { Dispatch, SetStateAction } from 'react'
 
 interface DataTablePaginationProps<TData> {
   table: Table<TData>
+  pageDetails: Fields
+  setPageDetails: Dispatch<SetStateAction<Fields>>
 }
 
 export function DataTablePagination<TData>({
   table,
+  pageDetails,
+  setPageDetails
 }: DataTablePaginationProps<TData>) {
   return (
     <div className='flex items-center justify-between overflow-auto px-2'>
@@ -34,6 +40,7 @@ export function DataTablePagination<TData>({
           <Select
             value={`${table.getState().pagination.pageSize}`}
             onValueChange={(value) => {
+              setPageDetails((prev) => ({ ...prev, perPage: Number(value) }))
               table.setPageSize(Number(value))
             }}
           >
@@ -50,42 +57,65 @@ export function DataTablePagination<TData>({
           </Select>
         </div>
         <div className='flex w-[100px] items-center justify-center text-sm font-medium'>
-          Page {table.getState().pagination.pageIndex + 1} of{' '}
-          {table.getPageCount()}
+          Page {pageDetails.currentPage} of {pageDetails.lastPage}
         </div>
         <div className='flex items-center space-x-2'>
           <Button
             variant='outline'
             className='hidden h-8 w-8 p-0 lg:flex'
-            onClick={() => table.setPageIndex(0)}
-            disabled={!table.getCanPreviousPage()}
+            onClick={() => {
+              setPageDetails((prev) => ({ ...prev, currentPage: 1 }))
+              table.setPageIndex(0)
+            }}
+            disabled={pageDetails.currentPage <= 1}
           >
             <span className='sr-only'>Go to first page</span>
             <DoubleArrowLeftIcon className='h-4 w-4' />
           </Button>
+
           <Button
             variant='outline'
             className='h-8 w-8 p-0'
-            onClick={() => table.previousPage()}
-            disabled={!table.getCanPreviousPage()}
+            onClick={() => {
+              setPageDetails((prev) => ({
+                ...prev,
+                currentPage: prev.currentPage - 1,
+              }))
+              table.previousPage()
+            }}
+            disabled={pageDetails.currentPage <= 1}
           >
             <span className='sr-only'>Go to previous page</span>
             <ChevronLeftIcon className='h-4 w-4' />
           </Button>
+
           <Button
             variant='outline'
             className='h-8 w-8 p-0'
-            onClick={() => table.nextPage()}
-            disabled={!table.getCanNextPage()}
+            onClick={() => {
+              setPageDetails((prev) => ({
+                ...prev,
+                currentPage: prev.currentPage + 1,
+              }))
+              table.nextPage()
+            }}
+            disabled={pageDetails.currentPage >= pageDetails.lastPage}
           >
             <span className='sr-only'>Go to next page</span>
             <ChevronRightIcon className='h-4 w-4' />
           </Button>
+
           <Button
             variant='outline'
             className='hidden h-8 w-8 p-0 lg:flex'
-            onClick={() => table.setPageIndex(table.getPageCount() - 1)}
-            disabled={!table.getCanNextPage()}
+            onClick={() => {
+              setPageDetails((prev) => ({
+                ...prev,
+                currentPage: prev.lastPage,
+              }))
+              table.setPageIndex(pageDetails.lastPage - 1)
+            }}
+            disabled={pageDetails.currentPage >= pageDetails.lastPage}
           >
             <span className='sr-only'>Go to last page</span>
             <DoubleArrowRightIcon className='h-4 w-4' />

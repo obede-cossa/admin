@@ -34,11 +34,11 @@ export default async function getConcursos({
     useCache = true,
     page = 1,
     returnFields = DEFAULT_RETURN_FIELDS.join(',')
-}: ConcursoFilters & { returnFields?: string }, err : ErrorDef): Promise<Partial<Concurso>[] > {
+}: ConcursoFilters & { returnFields?: string }, err : ErrorDef) {
 
     axiosRetryRequest(); 
 
-    const CACHE_DURATION = 5 * 60 * 1000; // Cache duration: 5 minutes
+    const CACHE_DURATION = 2 * 60 * 1000; // Cache duration: 5 minutes
     const cacheKey = `/api/concursos/index_${JSON.stringify({
         limit,
         page,
@@ -100,11 +100,13 @@ export default async function getConcursos({
         });
 
         // Store the fetched data in cache if useCache is true
+        
+        response.data.data = concursos;
         if (useCache) {
-            storeInCache(cacheKey, concursos);
+            storeInCache(cacheKey, response.data);
         }
 
-        return concursos;
+        return response.data;
     }catch (error: unknown) {
         if (error instanceof AxiosError) {
             console.log("Axios Error Status:", error.response?.status);

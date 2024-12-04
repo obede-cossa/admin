@@ -3,16 +3,26 @@ import { Concurso, ErrorProps } from "@/types/types";
 import { Dispatch, SetStateAction } from "react";
 import { ConcursoSchema } from "../schemas/schema";
 
+export interface Fields {
+  currentPage: number;
+  nextPageUrl: string;
+  lastPage: number;
+  perPage: number;
+}
 
+interface ReturnType{
+  parsedRes: ConcursoSchema[];
+  fields: Fields
+}
 
- const concursos = async ({ setError, page = 1 }: { setError: Dispatch<SetStateAction<ErrorProps>>, page: number }): Promise<ConcursoSchema[]> => {
-    const returnFields = "id,titulo,empresa,valorGarantiaBancaria,moedaGarantia,categoria,dataPublicacao,dataTermino,valorCaderno,referencia,lote";
+ const concursos = async ({ setError, page = 1, perPage = 10 }: { setError: Dispatch<SetStateAction<ErrorProps>>, page: number, perPage: number }): Promise<ReturnType>=> {
+    const returnFields = "id,titulo,empresa,valorGarantiaBancaria,moedaGarantia,categoria,dataPublicacao,dataTermino,valorCaderno,referencia,lote,type";
 
-    const res: Partial<Concurso[]> = await getConcursos(
+    const res = await getConcursos(
       {
-        useCache: false,
+        useCache: true,
         returnFields,
-        limit: 10,
+        limit: perPage,
         page
       },
       {
@@ -22,7 +32,10 @@ import { ConcursoSchema } from "../schemas/schema";
       }
     );
 
-    const parsedRes : ConcursoSchema[] = res
+
+    const data : Partial<Concurso[]> = res.data;
+
+    const parsedRes : ConcursoSchema[] = data
     .filter((val): val is Concurso => val !== undefined) 
     .map((val: Partial<Concurso>)=>{
       const split = returnFields.split(',');
@@ -37,13 +50,17 @@ import { ConcursoSchema } from "../schemas/schema";
         obj[item] = val[item as keyof Partial<Concurso>];
       }
 
-      return obj as ConcursoSchema;
-      
-      return obj;
+      return obj as ConcursoSchema;      
     })
   
     // Ensure type compatibility with Concurso[]
-    return parsedRes;
+    const f : Fields = {
+      currentPage: res.current_page,
+      lastPage: res.last_page,
+      nextPageUrl: res.next_page_url,
+      perPage: res.per_page
+    }
+    return {parsedRes, fields: f};
   };
 
   

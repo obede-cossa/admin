@@ -4,6 +4,8 @@ import { Table } from '@tanstack/react-table'
 import { Button } from '@/components/custom/button'
 import { Input } from '@/components/ui/input'
 import { DataTableViewOptions } from './data-table-view-options'
+import { DataTableFacetedFilter } from './data-table-faceted-filter'
+import { categorias } from './data/data'
 
 // import { priorities, statuses } from '../data/data'
 // import { DataTableFacetedFilter } from './data-table-faceted-filter'
@@ -21,7 +23,7 @@ export function DataTableToolbar<TData>({
     <div className='flex items-center justify-between'>
       <div className='flex flex-1 flex-col-reverse items-start gap-y-2 sm:flex-row sm:items-center sm:space-x-2'>
         <Input
-          placeholder='Filter tasks...'
+          placeholder='Filtrar por Título'
           value={(table.getColumn('titulo')?.getFilterValue() as string) ?? ''}
           onChange={(event) =>
             table.getColumn('titulo')?.setFilterValue(event.target.value)
@@ -35,14 +37,14 @@ export function DataTableToolbar<TData>({
               title='Empresa'
               options={statuses}
             />
-          )}
+          )} */}
           {table.getColumn('categoria') && (
             <DataTableFacetedFilter
               column={table.getColumn('categoria')}
               title='Categoria'
-              options={priorities}
+              options={categorias}
             />
-          )} */}
+          )}
         </div>
         {isFiltered && (
           <Button

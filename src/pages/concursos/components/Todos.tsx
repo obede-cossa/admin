@@ -1,40 +1,83 @@
 import { DataTable } from "./table/data-table"
 import { columns } from "./table/columns"
-import concursos from "./table/data/concursos"
+import concursos, { Fields } from "./table/data/concursos"
 import { ErrorProps } from "@/types/types"
-import { Dispatch, SetStateAction, useEffect, useState } from "react"
+import { Dispatch, SetStateAction, useEffect, useState, useCallback } from "react"
 import { ConcursoSchema } from "./table/schemas/schema"
 
 function Todos() {
-  const [error, setError]: [ErrorProps, Dispatch<SetStateAction<ErrorProps>>] = useState<ErrorProps>({hasError: false, message: ""});
-  const [data, setData]: [ConcursoSchema[], Dispatch<SetStateAction<ConcursoSchema[]>>] = useState<ConcursoSchema[]>([]);
+  const [error, setError]: [ErrorProps, Dispatch<SetStateAction<ErrorProps>>] =
+    useState<ErrorProps>({ hasError: false, message: '' })
+  const [data, setData]: [
+    ConcursoSchema[],
+    Dispatch<SetStateAction<ConcursoSchema[]>>,
+  ] = useState<ConcursoSchema[]>([])
 
-  const [page, setPage] = useState(1)
+  const [pageDetails, setPageDetails] = useState<Fields>({
+    currentPage: 1,
+    lastPage: 0,
+    nextPageUrl: '',
+    perPage: 10,
+  })
 
-  useEffect(()=>{
-    async function get(){
-      try {
-        const concursosResult = await concursos({setError, page})
-        setData(concursosResult.filter(a=> a != undefined));
-      } catch (error) {
-        console.log(error)
-      }
+  // Memoize the get function to prevent unnecessary recreations
+  const get = useCallback(async () => {
+    try {
+      const concursosResult = await concursos({
+        setError,
+        page: pageDetails.currentPage,
+        perPage: pageDetails.perPage
+      })
+
+      setData(concursosResult.parsedRes.filter((a) => a !== undefined))
+      // Use functional updates to ensure you're working with the latest state
+      // setData(prev => {
+      //   const newItems = concursosResult.parsedRes.filter((a) => a !== undefined);
+      //   // Avoid adding duplicates
+      //   const uniqueNewItems = newItems.filter(
+      //     newItem => !prev.some(existingItem => existingItem.id === newItem.id)
+      //   );
+      //   return [...prev, ...uniqueNewItems];
+      // });
+
+      setPageDetails(prevDetails => {
+        const newDetails = { ...prevDetails, ...concursosResult.fields };
+        
+        // Only update if there are actual changes
+        const hasChanges = 
+          newDetails.currentPage !== prevDetails.currentPage ||
+          newDetails.lastPage !== prevDetails.lastPage ||
+          newDetails.nextPageUrl !== prevDetails.nextPageUrl ||
+          newDetails.perPage !== prevDetails.perPage;
+
+        return hasChanges ? newDetails : prevDetails;
+      });
+
+      console.log(concursosResult.fields);
+      console.log(data);
+      
+    } catch (err) {
+      console.error(err)
+      setError({ hasError: true, message: 'Failed to fetch data' })
     }
+  }, [pageDetails.currentPage, pageDetails.perPage]);
+
+  // Use a separate useEffect to handle data fetching
+  useEffect(() => {
     get()
-  },[])
+  }, [get]) // Depend on the memoized get function
 
   return (
     <>
-      <div className='mb-2 flex items-center justify-between space-y-2'>
-        <div>
-          <h2 className='text-2xl font-bold tracking-tight'>Todos Concursos</h2>
-        </div>
-      </div>
       <div className='-mx-4 flex-1 overflow-auto px-4 py-1 lg:flex-row lg:space-x-12 lg:space-y-0'>
-        <DataTable data={data} columns={columns} />
+        <DataTable
+          data={data}
+          columns={columns}
+          pageDetails={pageDetails}
+          setPageDetails={setPageDetails}
+        />
       </div>
-      </>
-
+    </>
   )
 }
 

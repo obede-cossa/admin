@@ -39,7 +39,7 @@ import {
 } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
 import { Textarea } from '@/components/ui/textarea'
-import { concursosSchema, FormData } from '@/schemas/concursos-schema'
+import { concursosSchema, FormDataConcurso } from '@/schemas/concursos-schema'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { CalendarIcon, ChevronDown, InfoIcon, PlusCircleIcon } from 'lucide-react'
 import { useForm } from 'react-hook-form'
@@ -48,24 +48,63 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Calendar } from '@/components/ui/calendar'
 import { cn } from '@/lib/utils'
 import Loader from '@/components/loader'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import createConcurso from '@/services/concursos/create-concurso'
+import { formatDate } from '@/utils/DateUtils'
+import getCategorias, { Categoria } from '@/services/concursos/get-categorias'
 
 
 function Create() {
-  const form = useForm<FormData>({
+  const form = useForm<FormDataConcurso>({
     resolver: zodResolver(concursosSchema),
     defaultValues: {
       titulo: "Concurso Empresarial",
       empresa: "Empresa A"
     }
   })
+  const [categorias, setCategorias] = useState<Categoria[]>([])
+
+  useEffect(()=>{
+    setCategorias(getCategorias(30, 'concurso'))
+  },[])
 
 useEffect(()=>{
   console.log(form.formState.errors)
 }, [form.formState])
 
-  function onSubmit() {
-    console.log(form.getValues())
+  async function onSubmit() {
+    try {
+
+      const formData = new FormData();
+
+      const fields = form.getValues();
+      // Append all fields to FormData
+      const keys = Object.keys(fields) as (keyof FormDataConcurso)[];
+
+      keys.forEach((key) => {
+        formData.append(key, fields[key] as string | Blob );
+      });
+
+      formData.append('hasGarantiaBancaria', Number(fields.valorGarantiaBancaria) > 0 ? "1" : "0")
+      
+
+      parseBooleanToFormData(formData, 'isLimited')
+      parseBooleanToFormData(formData, 'novo')
+
+      
+      parseToDateFormData(formData, 'dataPublicacao')
+      parseToDateFormData(formData, 'dataTermino')      
+
+
+      await createConcurso(formData);
+
+    } catch (error : any) {
+
+      form.setError("root",{
+        message: error.message
+      })
+
+    }
   }
   return (
     <div className='mx-auto max-w-3xl'>
@@ -73,7 +112,7 @@ useEffect(()=>{
       {...form}
 
       >
-        <form onSubmit={form.handleSubmit(onSubmit)} onError={(e)=>console.log(e)}>
+        <form onSubmit={form.handleSubmit(onSubmit)} onError={(e)=>console.log(e)} encType="multipart/form-data">
           <FormField
             control={form.control}
             name='titulo'
@@ -86,6 +125,7 @@ useEffect(()=>{
                     type='text'
                     className=''
                     {...field}
+                    disabled={form.formState.isLoading}
                   />
                 </FormControl>
                 <FormMessage />
@@ -105,6 +145,8 @@ useEffect(()=>{
                     placeholder='....'
                     type='text'
                     {...field}
+                    disabled={form.formState.isLoading}
+
                   />
                 <FormMessage />
               </FormItem>
@@ -116,7 +158,7 @@ useEffect(()=>{
           <div className='flex flex-wrap items-center justify-between'>
             <FormField
               control={form.control}
-              name='tipoConcurso'
+              name='type'
               render={({ field }) => (
                 <FormItem className='my-2 max-w-64 md:w-full'>
                   <FormLabel className='' htmlFor='tipoConcurso'>
@@ -124,6 +166,7 @@ useEffect(()=>{
                   </FormLabel>
                   <Select
                     onValueChange={field.onChange} defaultValue={field.value}
+                    disabled={form.formState.isLoading}
                   >
                     <FormControl>
                       <SelectTrigger>
@@ -151,6 +194,7 @@ useEffect(()=>{
                   </FormLabel>
                   <Select
                     onValueChange={field.onChange} defaultValue={field.value}
+                    disabled={form.formState.isLoading}
                   >
                     <FormControl>
                       <SelectTrigger>
@@ -158,8 +202,7 @@ useEffect(()=>{
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value='Público'>Saúde</SelectItem>
-                      <SelectItem value='Privado'>Desporto</SelectItem>
+                      {categorias.map(val=> <SelectItem key={val.name} value={`${val.id}`}>{val.name}</SelectItem>)}
                     </SelectContent>
                   </Select>
                 </FormItem>
@@ -173,9 +216,10 @@ useEffect(()=>{
               name='tipoProduto'
               render={({ field }) => (
                 <FormItem className='my-2 max-w-64 md:w-full'>
-                  <FormLabel className=''>Tipo de produto:</FormLabel>
+                  <FormLabel className=''>Objecto do Concurso:</FormLabel>
                   <FormControl>
-                    <Input placeholder='' type='text' className='' {...field} />
+                    <Input placeholder='' type='text' className='' {...field} disabled={form.formState.isLoading}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -194,6 +238,8 @@ useEffect(()=>{
                         <Checkbox
                           checked={field.value}
                           onCheckedChange={field.onChange}
+                          disabled={form.formState.isLoading}
+
                         />
                       </FormControl>
                       <div className='grid grow gap-2'>
@@ -252,6 +298,7 @@ useEffect(()=>{
                     id='concorrentesElegiveis'
                     className='border-transparent bg-muted shadow-none'
                     placeholder='Indica os concorrentes elegíveis'
+                    disabled={form.formState.isLoading}
                     {...field}
                     />
                 </FormControl>
@@ -296,7 +343,7 @@ useEffect(()=>{
                       selected={field.value}
                       onSelect={field.onChange}
                       disabled={(date) =>
-                        date > new Date() || date < new Date("1900-01-01")
+                        date < new Date("2023-01-01")
                       }
                       initialFocus
                     />
@@ -340,7 +387,7 @@ useEffect(()=>{
                       selected={field.value}
                       onSelect={field.onChange}
                       disabled={(date) =>
-                        date > new Date() || date < new Date("1900-01-01")
+                       date < new Date("2023-01-01")
                       }
                       initialFocus
                     />
@@ -366,6 +413,7 @@ useEffect(()=>{
                     <Input
                       placeholder='Ex: 1x-slaw'
                       type='text'
+                      disabled={form.formState.isLoading}
                       className=''
                       {...field}
                     />
@@ -385,6 +433,7 @@ useEffect(()=>{
                     <Input
                       placeholder='Ex: 1'
                       type='number'
+                      disabled={form.formState.isLoading}
                       className=''
                       {...field}
                     />
@@ -409,6 +458,7 @@ useEffect(()=>{
                       className='-me-px rounded-e-none shadow-none focus-visible:z-10'
                       placeholder='Valor da garantia bancária'
                       type='text'
+                      disabled={form.formState.isLoading}
                     />
                     <div className='relative inline-flex'>
                       <select
@@ -417,6 +467,7 @@ useEffect(()=>{
                         onChange={(e)=>{
                           form.setValue("moedaGarantia", e.target.value)
                         }}
+                        disabled={form.formState.isLoading}
                       >
                         <option>MZN</option>
                         <option>USD</option>
@@ -447,12 +498,49 @@ useEffect(()=>{
                   Valor do Caderno de Encargos:
                 </FormLabel>
                 <FormControl>
-                  <Input placeholder='' type='number' className='' {...field}  />
+                  <Input placeholder='' type='number' className='' {...field}  disabled={form.formState.isLoading}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
             )}
           /> 
+
+          <FormField
+              control={form.control}
+              name='novo'
+              render={({ field }) => (
+                <FormItem className='my-4 w-full bg-slate-800 p-8 rounded-lg'>
+                  <FormControl>
+                    <div className='flex items-start gap-2'>
+                      
+                      <FormControl>
+                        <Checkbox
+                          id='checkbox-10'
+                          checked={field.value}
+                          onCheckedChange={(e)=>{
+                            console.log(e)
+                            field.onChange(e)
+                          }}
+                          disabled={form.formState.isLoading}
+
+                        />
+                      </FormControl>
+                      <div className='grid grow gap-2'>
+                        <FormLabel htmlFor='checkbox-10'>Declarar como Novo </FormLabel>
+                        <p
+                          id='checkbox-08-description'
+                          className='text-xs text-muted-foreground'
+                        >
+                          Quando declarado como novo, vai aparecer no topo de todas as pesquisas
+                        </p>
+                      </div>
+                    </div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+          />
 
           <div className='my-8 flex items-end gap-4 flex-col'>
             <Button type='submit' size='lg' className='flex items-center gap-4'>
@@ -473,6 +561,24 @@ useEffect(()=>{
       </Form>
     </div>
   )
+}
+
+function parseToDateFormData(formData: FormData, key: string){
+  const rawValue = formData.get(key);
+  if (typeof rawValue === 'string') {
+    const dateValue = new Date(rawValue);
+    formData.set(key, formatDate(dateValue));
+  } else {
+    formData.set(key, formatDate(new Date())); // Fallback if the value is not a string
+  }
+  
+}
+
+function parseBooleanToFormData(formData: FormData, key: string){
+  if(!formData.get(key))
+    return formData.set(key, "0")
+
+  return formData.set(key, "1")
 }
 
 export default Create

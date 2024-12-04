@@ -49,7 +49,7 @@ export const columns: ColumnDef<ConcursoSchema>[] = [
       <DataTableColumnHeader column={column} title='Título' />
     ),
     cell: ({ row }) => {
-      const label = labels.find((label) => label.value === row.original?.tipoConcurso)
+      const label = labels.find((label) => label.value === row.original?.type)
 
       return (
         <div className='flex space-x-2'>
@@ -60,6 +60,19 @@ export const columns: ColumnDef<ConcursoSchema>[] = [
         </div>
       )
     },
+  },
+  {
+    accessorKey: 'empresa',
+    header: ({ column }) => (
+      <DataTableColumnHeader column={column} title='Empresa' />
+    ),
+    cell: ({ row }) =>  (
+        <div className='flex space-x-2'>
+          <span className='max-w-32 truncate font-medium sm:max-w-72 md:max-w-[31rem]'>
+            {row.getValue('empresa')}
+          </span>
+        </div>
+      )
   },
   {
     accessorKey: 'referencia',
@@ -83,19 +96,6 @@ export const columns: ColumnDef<ConcursoSchema>[] = [
         <div className='flex space-x-2'>
           <span className='max-w-32 truncate font-medium sm:max-w-72 md:max-w-[31rem]'>
             {row.getValue('lote')}
-          </span>
-        </div>
-      )
-  },
-  {
-    accessorKey: 'empresa',
-    header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Empresa' />
-    ),
-    cell: ({ row }) =>  (
-        <div className='flex space-x-2'>
-          <span className='max-w-32 truncate font-medium sm:max-w-72 md:max-w-[31rem]'>
-            {row.getValue('empresa')}
           </span>
         </div>
       )

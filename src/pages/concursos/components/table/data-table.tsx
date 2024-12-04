@@ -25,15 +25,20 @@ import {
 
 import { DataTablePagination } from './data-table-pagination'
 import { DataTableToolbar } from './data-table-toolbar'
+import { Fields } from './data/concursos'
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[]
   data: TData[]
+  pageDetails: Fields
+  setPageDetails: React.Dispatch<React.SetStateAction<Fields>>
 }
 
 export function DataTable<TData, TValue>({
   columns,
   data,
+  pageDetails,
+  setPageDetails
 }: DataTableProps<TData, TValue>) {
   const [rowSelection, setRowSelection] = React.useState({})
   const [columnVisibility, setColumnVisibility] =
@@ -51,7 +56,13 @@ export function DataTable<TData, TValue>({
       columnVisibility,
       rowSelection,
       columnFilters,
+      pagination: {
+        pageIndex: pageDetails.currentPage - 1, // React Table usa base 0
+        pageSize: pageDetails.perPage,
+      },
     },
+    pageCount: pageDetails.lastPage, // Total de páginas
+    manualPagination: true, // Importante para paginação do backend
     enableRowSelection: true,
     onRowSelectionChange: setRowSelection,
     onSortingChange: setSorting,
@@ -118,7 +129,7 @@ export function DataTable<TData, TValue>({
           </TableBody>
         </Table>
       </div>
-      <DataTablePagination table={table} />
+      <DataTablePagination table={table} pageDetails={pageDetails} setPageDetails={setPageDetails}/>
     </div>
   )
 }

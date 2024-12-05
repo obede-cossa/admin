@@ -52,6 +52,7 @@ import { useEffect, useState } from 'react'
 import createConcurso from '@/services/concursos/create-concurso'
 import { formatDate } from '@/utils/DateUtils'
 import getCategorias, { Categoria } from '@/services/concursos/get-categorias'
+import { toast } from '@/components/ui/use-toast'
 
 
 function Create() {
@@ -98,10 +99,22 @@ useEffect(()=>{
 
       await createConcurso(formData);
 
+      toast({
+        title: "Criado!",
+        description: "Concurso criado com sucesso!",
+        variant: "default"
+      })
+
+      form.reset()
     } catch (error : any) {
 
       form.setError("root",{
         message: error.message
+      })
+      toast({
+        title: "Erro!",
+        description: "Um erro ocorreu: " + error.message,
+        variant: "destructive"
       })
 
     }
@@ -112,7 +125,7 @@ useEffect(()=>{
       {...form}
 
       >
-        <form onSubmit={form.handleSubmit(onSubmit)} onError={(e)=>console.log(e)} encType="multipart/form-data">
+        <form onSubmit={form.handleSubmit(onSubmit)} encType="multipart/form-data">
           <FormField
             control={form.control}
             name='titulo'
@@ -469,9 +482,9 @@ useEffect(()=>{
                         }}
                         disabled={form.formState.isLoading}
                       >
-                        <option>MZN</option>
-                        <option>USD</option>
-                        <option>MT</option>
+                        <option value="mzn">MZN</option>
+                        <option value="usd">USD</option>
+                        <option value="mt">MT</option>
                       </select>
                       <span className='pointer-events-none absolute inset-y-0 end-0 z-10 flex h-full w-9 items-center justify-center text-muted-foreground/80 peer-disabled:opacity-50'>
                         <ChevronDown

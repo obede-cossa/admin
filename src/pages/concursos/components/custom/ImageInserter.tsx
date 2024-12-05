@@ -1,10 +1,10 @@
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
-import { FormData } from '@/schemas/concursos-schema'
+import { FormDataConcurso } from '@/schemas/concursos-schema'
 import { useState } from 'react'
 import { UseFormReturn } from 'react-hook-form'
 
-function ImageInserter({form} : {form: UseFormReturn<FormData>}) {
+function ImageInserter({form} : {form: UseFormReturn<FormDataConcurso>}) {
     const [loading, setLoading] = useState(false)
     const [imgSrc, setImgSrc] = useState<string | null >(null)
 

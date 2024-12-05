@@ -10,11 +10,8 @@ export default async function createConcurso(fields : FormData){
         fields.delete('categoria')
 
         console.log(fields.get("img"))
-        const response = await axios.post('/api/concursos/create', fields, {
-            headers: {
-                'Content-Type': 'multipart/form-data'
-            }
-        })
+
+        const response = await axios.post('/api/concursos/create', fields)
 
         if(response.status === 201){
             console.log("created")

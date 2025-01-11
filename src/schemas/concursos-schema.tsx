@@ -5,10 +5,10 @@ export const concursosSchema = z
     empresa: z.string().min(1, "A empresa é obrigatória"), // Input Select
     titulo: z.string().min(1, "O título é obrigatório"), // Input
     conteudo: z.string().min(1, "O conteúdo é obrigatório"), // Markdown text editor
-    img: z.union([
-      z.string(),  // For string (URL, for example)
-      z.instanceof(File).optional(),  // For File input
-    ]),
+    // img: z.union([
+    //   z.string(),  // For string (URL, for example)
+    //   z.instanceof(File).optional(),  // For File input
+    // ]),
     type: z.enum(["Público", "Privado"]),
     valorGarantiaBancaria: z.string().optional(), // Input Number
     moedaGarantia: z.string().optional(),

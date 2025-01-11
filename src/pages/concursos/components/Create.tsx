@@ -43,7 +43,7 @@ import { concursosSchema, FormDataConcurso } from '@/schemas/concursos-schema'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { CalendarIcon, ChevronDown, InfoIcon, PlusCircleIcon } from 'lucide-react'
 import { useForm } from 'react-hook-form'
-import ImageInserter from './custom/ImageInserter'
+// import ImageInserter from './custom/ImageInserter'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Calendar } from '@/components/ui/calendar'
 import { cn } from '@/lib/utils'
@@ -273,7 +273,6 @@ useEffect(()=>{
           </div>
           <Separator />
 
-          <ImageInserter form={form} />
 
           <Separator />
 

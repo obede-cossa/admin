@@ -8,8 +8,7 @@ export default async function createConcurso(fields : FormData){
         fields.append('isCanceled', "0")
         fields.append('categoria_id', `${fields.get('categoria')}`);
         fields.delete('categoria')
-
-        console.log(fields.get("img"))
+        fields.delete('img')
 
         const response = await axios.post('/api/concursos/create', fields)
 

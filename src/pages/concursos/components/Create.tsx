@@ -576,7 +576,7 @@ useEffect(()=>{
   )
 }
 
-function parseToDateFormData(formData: FormData, key: string){
+export function parseToDateFormData(formData: FormData, key: string){
   const rawValue = formData.get(key);
   if (typeof rawValue === 'string') {
     const dateValue = new Date(rawValue);
@@ -587,7 +587,7 @@ function parseToDateFormData(formData: FormData, key: string){
   
 }
 
-function parseBooleanToFormData(formData: FormData, key: string){
+export function parseBooleanToFormData(formData: FormData, key: string){
   if(!formData.get(key))
     return formData.set(key, "0")
 

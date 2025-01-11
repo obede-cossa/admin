@@ -47,8 +47,8 @@ export interface Concurso {
     moedaGarantia?: string;
     tipoProduto?: string;
     lote?: string;
-    novo?: boolean;
-    isLimited?: boolean;
+    novo?: boolean | number;
+    isLimited?: boolean | number;
     categoria_id?: string; // Change type as needed (could be number)
     categoria?: Categoria;
     tipoConcurso?: "Público" | "Privado"

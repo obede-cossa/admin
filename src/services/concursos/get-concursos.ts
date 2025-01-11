@@ -3,8 +3,9 @@ import { getFromCache, storeInCache } from "@/store/cache";
 import { formatDate } from "@/utils/DateUtils";
 import { AxiosError } from "axios";
 import { Concurso, ConcursoFilters, ErrorProps } from "@/types/types";
-import { Dispatch, SetStateAction } from "react";
+import { SetStateAction } from "react";
 import axiosRetryRequest from "@/lib/axiosRetry";
+import { FormDataConcurso } from "@/schemas/concursos-schema";
 
 // Define TypeScript interfaces and types for better clarity and type-checking
 
@@ -145,10 +146,9 @@ export default async function getConcursos({
 interface GetConcurso{
     id: string
     useCache?: boolean
-    setIsPreview: Dispatch<SetStateAction<boolean>>;
 }
 
-export async function getConcurso({id, useCache = true, setIsPreview}:GetConcurso, err : ErrorDef):Promise<Concurso>{
+export async function getConcurso({id, useCache = true}:GetConcurso, err : ErrorDef):Promise<Concurso | FormDataConcurso>{
 
     axiosRetryRequest(); 
     const CACHE_DURATION = 5 * 60 * 1000; // Cache duration: 5 minutes
@@ -182,9 +182,6 @@ export async function getConcurso({id, useCache = true, setIsPreview}:GetConcurs
     
             // Handle the error based on the response status
             switch (error.response?.status) {
-                case 401: 
-                    setIsPreview(true);
-                    return error.response.data.details
                 case 404:
                     err.setError({ hasError: true, message: "Nenhum concurso encontrado para o critério definido." });
                     break;

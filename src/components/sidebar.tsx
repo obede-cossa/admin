@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { IconChevronsLeft, IconMenu2, IconX } from '@tabler/icons-react'
+import { ChevronsLeft, Menu, XIcon } from 'lucide-react'
 import { Layout } from './custom/layout'
 import { Button } from './custom/button'
 import Nav from './nav'
@@ -80,7 +80,7 @@ export default function Sidebar({
             aria-expanded={navOpened}
             onClick={() => setNavOpened((prev) => !prev)}
           >
-            {navOpened ? <IconX /> : <IconMenu2 />}
+            {navOpened ? <XIcon /> : <Menu />}
           </Button>
         </Layout.Header>
 
@@ -100,8 +100,8 @@ export default function Sidebar({
           variant='outline'
           className='absolute -right-5 top-1/2 z-50 hidden rounded-full md:inline-flex'
         >
-          <IconChevronsLeft
-            stroke={1.5}
+          <ChevronsLeft
+            stroke="1.5"
             className={`h-5 w-5 ${isCollapsed ? 'rotate-180' : ''}`}
           />
         </Button>

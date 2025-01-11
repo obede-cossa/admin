@@ -61,6 +61,7 @@ export function SearchTable() {
       }
       
       console.log(queryParams)
+      console.log(error)
       try {
         const res = await concursos({
           search: queryParams,

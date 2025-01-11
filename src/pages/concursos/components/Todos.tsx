@@ -53,12 +53,9 @@ function Todos() {
 
         return hasChanges ? newDetails : prevDetails;
       });
-
-      console.log(concursosResult.fields);
-      console.log(data);
       
     } catch (err) {
-      console.error(err)
+      console.error(err, error)
       setError({ hasError: true, message: 'Failed to fetch data' })
     }
   }, [pageDetails.currentPage, pageDetails.perPage]);

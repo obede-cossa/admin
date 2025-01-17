@@ -20,7 +20,7 @@ interface ReturnType{
 
     const res = await getConcursos(
       {
-        useCache: true,
+        useCache: false,
         returnFields,
         limit: perPage,
         page,

@@ -556,7 +556,7 @@ useEffect(()=>{
 
           <div className='my-8 flex items-end gap-4 flex-col'>
             <Button type='submit' size='lg' className='flex items-center gap-4'>
-              {form.formState.isLoading ? <Loader/> : <>
+              {form.formState.isSubmitting ? <Loader/> : <>
                 <PlusCircleIcon />
                 Criar Concurso
               </>}

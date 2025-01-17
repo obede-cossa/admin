@@ -16,8 +16,8 @@ export const concursosSchema = z
     tipoProduto: z.string().min(1, "O Objecto do Concurso é obrigatório"), // Input
     isLimited: z.boolean().default(false).optional(), // Checkbox or Switch
     categoria: z.string().min(1, "A categoria é obrigatória"), // Dropdown
-    dataPublicacao: z.date(), // DatePicker
-    dataTermino: z.date(), // DatePicker
+    dataPublicacao: z.string(), // stringPicker
+    dataTermino: z.string(), // DatePicker
     valorCaderno: z.string(), // Input Number
     referencia: z.string().min(1, "A referência é obrigatória"), // Input
     lote: z.string(), // Input
@@ -27,7 +27,7 @@ export const concursosSchema = z
   .superRefine((data, ctx) => {
 
     // Validate dataTermino > dataPublicacao
-    if (data.dataTermino <= data.dataPublicacao) {
+    if (data.dataTermino && data.dataPublicacao && new Date(data.dataTermino) <= new Date(data.dataPublicacao)) {
       ctx.addIssue({
         code: "custom",
         path: ["dataTermino"],

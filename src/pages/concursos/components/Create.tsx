@@ -16,7 +16,7 @@
  * lote - input
  */
 
-import { format } from 'date-fns'
+// import { format } from 'date-fns'
 import { Button } from '@/components/custom/button'
 import {TextEditor} from '@/components/custom/text-editor'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -41,12 +41,9 @@ import { Separator } from '@/components/ui/separator'
 import { Textarea } from '@/components/ui/textarea'
 import { concursosSchema, FormDataConcurso } from '@/schemas/concursos-schema'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { CalendarIcon, ChevronDown, InfoIcon, PlusCircleIcon } from 'lucide-react'
+import { ChevronDown, InfoIcon, PlusCircleIcon } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 // import ImageInserter from './custom/ImageInserter'
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import { Calendar } from '@/components/ui/calendar'
-import { cn } from '@/lib/utils'
 import Loader from '@/components/loader'
 import { useEffect, useState } from 'react'
 import createConcurso from '@/services/concursos/create-concurso'
@@ -330,7 +327,11 @@ useEffect(()=>{
             render={({ field }) => (
               <FormItem className="flex flex-col">
                 <FormLabel>Data de Publicação</FormLabel>
-                <Popover>
+                <Input 
+                type='datetime-local' 
+                {...field}/>
+
+                {/* <Popover>
                   <PopoverTrigger asChild>
                     <FormControl>
                       <Button
@@ -360,7 +361,7 @@ useEffect(()=>{
                       initialFocus
                     />
                   </PopoverContent>
-                </Popover>
+                </Popover> */}
                 <FormMessage />
               </FormItem>
             )}
@@ -374,7 +375,11 @@ useEffect(()=>{
             render={({ field }) => (
               <FormItem className="flex flex-col">
                 <FormLabel>Data de Término</FormLabel>
-                <Popover>
+                <Input 
+                type='datetime-local' 
+                {...field}
+                />
+                {/* <Popover>
                   <PopoverTrigger asChild>
                     <FormControl>
                       <Button
@@ -404,7 +409,7 @@ useEffect(()=>{
                       initialFocus
                     />
                   </PopoverContent>
-                </Popover>
+                </Popover> */}
                 <FormMessage />
               </FormItem>
             )}

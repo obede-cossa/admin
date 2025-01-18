@@ -20,6 +20,8 @@ export interface ConcursoFilters {
     titulo?: string;
     conteudo?: string;
     type?: string;
+    id?: string;
+    referencia?: string;
 }
 
 // Response type for individual Concurso object

@@ -7,8 +7,22 @@ import { Tabs } from '@radix-ui/react-tabs'
 import Analytics from './components/Analytics'
 import Todos from './components/Todos'
 import Create from './components/Create'
+import { useSearchParams } from 'react-router-dom'
 
 function ConcursosPage() {
+
+  const [searchParams, setSearchParams] = useSearchParams(new URLSearchParams());
+  const defaultTab = searchParams.get('current_tab') || "publicados";
+
+  function changeTab(val : string){
+    setSearchParams(prev => {
+      prev.set("current_tab", val);
+      return prev;
+    })
+  }
+  
+
+
   return (
     <Layout>
 
@@ -32,14 +46,14 @@ function ConcursosPage() {
 
         <Tabs
           orientation='vertical'
-          defaultValue='create'
+          defaultValue={defaultTab}
           className='space-y-4'
         >
           <div className='w-full overflow-x-auto pb-2'>
             <TabsList>
-              <TabsTrigger value='analytics'>Analíticas</TabsTrigger>
-              <TabsTrigger value='all'>Todos Concursos</TabsTrigger>
-              <TabsTrigger value='create'>Criar Concurso</TabsTrigger>
+              <TabsTrigger onClick={()=>changeTab("analytics")} value='analytics'>Analíticas</TabsTrigger>
+              <TabsTrigger onClick={()=>changeTab("all")} value='all'>Todos Concursos</TabsTrigger>
+              <TabsTrigger onClick={()=>changeTab("create")} value='create'>Criar Concurso</TabsTrigger>
             </TabsList>
           </div>
 

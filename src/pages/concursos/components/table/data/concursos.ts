@@ -18,6 +18,7 @@ interface ReturnType{
  const concursos = async ({ setError, page = 1, perPage = 10, search }: { setError: Dispatch<SetStateAction<ErrorProps>>, page: number, perPage: number,   search?: ConcursoFilters }): Promise<ReturnType>=> {
     const returnFields = "id,titulo,empresa,valorGarantiaBancaria,moedaGarantia,categoria,dataPublicacao,dataTermino,valorCaderno,referencia,lote,type";
 
+    console.log(search)
     const res = await getConcursos(
       {
         useCache: false,

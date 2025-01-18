@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction, useCallback, useState } from 'react';
+import { Dispatch, SetStateAction, useCallback, useState } from 'react'
 import {
   ColumnFiltersState,
   SortingState,
@@ -9,7 +9,7 @@ import {
   getPaginationRowModel,
   getSortedRowModel,
   useReactTable,
-} from "@tanstack/react-table";
+} from '@tanstack/react-table'
 import {
   Table,
   TableBody,
@@ -17,21 +17,27 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import { Button } from '@/components/custom/button';
-import { Input } from "@/components/ui/input";
+} from '@/components/ui/table'
+import { Button } from '@/components/custom/button'
+import { Input } from '@/components/ui/input'
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { columns } from './columns';
-import { ErrorProps } from '@/types/types';
+} from '@/components/ui/dropdown-menu'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import { columns } from './columns'
+import { ErrorProps } from '@/types/types'
 import { debounce } from 'lodash'
-import concursos from './data/concursos';
-import { ConcursoSchema } from './schemas/schema';
+import concursos from './data/concursos'
+import { ConcursoSchema } from './schemas/schema'
 // Define the Zod schema
 
 // Type inference from Zod schema
@@ -42,26 +48,23 @@ export function SearchTable() {
     Dispatch<SetStateAction<ConcursoSchema[]>>,
   ] = useState<ConcursoSchema[]>([])
 
-  const [searchFilter ,setSearchFilter] = useState<string>("empresa")
+  const [searchFilter, setSearchFilter] = useState<string>('empresa')
   const [error, setError]: [ErrorProps, Dispatch<SetStateAction<ErrorProps>>] =
     useState<ErrorProps>({ hasError: false, message: '' })
 
-
-    const search = (value: string, filter: string) => {
-      debouncedSearch(value, filter)
-    }
+  const search = (value: string, filter: string) => {
+    debouncedSearch(value, filter)
+  }
 
   const debouncedSearch = useCallback(
     debounce(async (value: string, filter: string) => {
-      const queryParams: Record<string, any> = { limit: 100 };
+      const queryParams: Record<string, any> = { limit: 100 }
 
       // Only add the filter if it's provided
       if (filter) {
-        queryParams[filter] = value;
+        queryParams[filter] = value
       }
-      
-      console.log(queryParams)
-      console.log(error)
+
       try {
         const res = await concursos({
           search: queryParams,
@@ -69,24 +72,24 @@ export function SearchTable() {
           page: 1,
           perPage: 100,
         })
-        console.log(res)
+
         setData(res.parsedRes.filter((a) => a !== undefined))
-    } catch (error) {
-        console.error('Search error:', error);
+      } catch (error) {
+        console.error('Search error:', error)
         // Optionally handle error (clear data, show error message, etc.)
-        setData([]);
+        setData([])
       }
     }, 500), // 500ms delay
     [] // Empty dependency array means this is created only once
-  );
+  )
 
   // Table columns configuration
 
   // Table state management
-  const [sorting, setSorting] = useState<SortingState>([]);
-  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
-  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
-  const [rowSelection, setRowSelection] = useState({});
+  const [sorting, setSorting] = useState<SortingState>([])
+  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
+  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
+  const [rowSelection, setRowSelection] = useState({})
 
   // Create table instance
   const table = useReactTable({
@@ -106,45 +109,48 @@ export function SearchTable() {
       columnVisibility,
       rowSelection,
     },
-  });
+  })
 
   return (
-    <div className="w-full m-0 p-0">
+    <div className='m-0 w-full p-0'>
       {/* Filtering Input */}
-      <div className="flex items-center py-4">
+      <div className='flex items-center py-4'>
         <div className='flex items-center'>
-            <Input
-            placeholder="Pesquisar"
+          <Input
+            placeholder='Pesquisar'
             // value={(table.getColumn("empresa")?.getFilterValue() as string) ?? ""}
-            onChange={(event) =>{
-                const value = event.target.value;
-                search(value, searchFilter);
-            }
-            }
-            className="max-w-md"
-            />
-            <Select defaultValue='empresa' onValueChange={(e)=>setSearchFilter(e)}>
-                <SelectTrigger className="max-w-xs">
-                    <SelectValue placeholder="Tipo de pesquisa" />
-                </SelectTrigger>
-                <SelectContent>
-                    <SelectItem value="titulo">Título</SelectItem>
-                    <SelectItem value="conteudo">Detalhes</SelectItem>
-                    <SelectItem value="type">Tipo de Concurso</SelectItem>
-                    <SelectItem value="empresa">Empresa</SelectItem>
-                    <SelectItem value="categoria">Categoria</SelectItem>
-                </SelectContent>
-            </Select>
-
+            onChange={(event) => {
+              const value = event.target.value
+              search(value, searchFilter)
+            }}
+            className='max-w-md'
+          />
+          <Select
+            defaultValue='referencia'
+            onValueChange={(e) => setSearchFilter(e)}
+          >
+            <SelectTrigger className='max-w-xs'>
+              <SelectValue placeholder='Tipo de pesquisa' />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value='titulo'>Título</SelectItem>
+              <SelectItem value='conteudo'>Detalhes</SelectItem>
+              <SelectItem value='type'>Tipo de Concurso</SelectItem>
+              <SelectItem value='empresa'>Empresa</SelectItem>
+              <SelectItem value='categoria'>Categoria</SelectItem>
+              <SelectItem value='referencia'>Referência</SelectItem>
+              <SelectItem value='id'>ID</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
         {/* Column Visibility Dropdown */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline" className="ml-auto">
+            <Button variant='outline' className='ml-auto'>
               Colunas
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
+          <DropdownMenuContent align='end'>
             {table
               .getAllColumns()
               .filter((column) => column.getCanHide())
@@ -152,7 +158,7 @@ export function SearchTable() {
                 return (
                   <DropdownMenuCheckboxItem
                     key={column.id}
-                    className="capitalize"
+                    className='capitalize'
                     checked={column.getIsVisible()}
                     onCheckedChange={(value) =>
                       column.toggleVisibility(!!value)
@@ -160,91 +166,102 @@ export function SearchTable() {
                   >
                     {column.id}
                   </DropdownMenuCheckboxItem>
-                );
+                )
               })}
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
 
       {/* Table */}
-      <div className="rounded-md border">
-        <Table>
-          <TableHeader>
-            {table.getHeaderGroups().map((headerGroup) => (
-              <TableRow key={headerGroup.id}>
-                {headerGroup.headers.map((header) => {
-                  return (
-                    <TableHead key={header.id}>
-                      {header.isPlaceholder
-                        ? null
-                        : flexRender(
-                            header.column.columnDef.header,
-                            header.getContext()
+      {!error && (
+        <>
+          <div className='rounded-md border'>
+            <Table>
+              <TableHeader>
+                {table.getHeaderGroups().map((headerGroup) => (
+                  <TableRow key={headerGroup.id}>
+                    {headerGroup.headers.map((header) => {
+                      return (
+                        <TableHead key={header.id}>
+                          {header.isPlaceholder
+                            ? null
+                            : flexRender(
+                                header.column.columnDef.header,
+                                header.getContext()
+                              )}
+                        </TableHead>
+                      )
+                    })}
+                  </TableRow>
+                ))}
+              </TableHeader>
+              <TableBody>
+                {table.getRowModel().rows?.length ? (
+                  table.getRowModel().rows.map((row) => (
+                    <TableRow
+                      key={row.id}
+                      data-state={row.getIsSelected() && 'selected'}
+                    >
+                      {row.getVisibleCells().map((cell) => (
+                        <TableCell key={cell.id}>
+                          {flexRender(
+                            cell.column.columnDef.cell,
+                            cell.getContext()
                           )}
-                    </TableHead>
-                  );
-                })}
-              </TableRow>
-            ))}
-          </TableHeader>
-          <TableBody>
-            {table.getRowModel().rows?.length ? (
-              table.getRowModel().rows.map((row) => (
-                <TableRow
-                  key={row.id}
-                  data-state={row.getIsSelected() && "selected"}
-                >
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id}>
-                      {flexRender(
-                        cell.column.columnDef.cell,
-                        cell.getContext()
-                      )}
+                        </TableCell>
+                      ))}
+                    </TableRow>
+                  ))
+                ) : (
+                  <TableRow>
+                    <TableCell
+                      colSpan={columns.length}
+                      className='h-24 text-center'
+                    >
+                      Sem resultados.
                     </TableCell>
-                  ))}
-                </TableRow>
-              ))
-            ) : (
-              <TableRow>
-                <TableCell
-                  colSpan={columns.length}
-                  className="h-24 text-center"
-                >
-                  Sem resultados.
-                </TableCell>
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
-      </div>
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </div>
 
-      {/* Pagination */}
-      <div className="flex items-center justify-end space-x-2 py-4">
-        <div className="flex-1 text-sm text-muted-foreground">
-          {table.getFilteredSelectedRowModel().rows.length} de{" "}
-          {table.getFilteredRowModel().rows.length} linha(s) selecionada(s).
+          {/* Pagination */}
+          <div className='flex items-center justify-end space-x-2 py-4'>
+            <div className='flex-1 text-sm text-muted-foreground'>
+              {table.getFilteredSelectedRowModel().rows.length} de{' '}
+              {table.getFilteredRowModel().rows.length} linha(s) selecionada(s).
+            </div>
+            <div className='space-x-2'>
+              <Button
+                variant='outline'
+                size='sm'
+                onClick={() => table.previousPage()}
+                disabled={!table.getCanPreviousPage()}
+              >
+                Anterior
+              </Button>
+              <Button
+                variant='outline'
+                size='sm'
+                onClick={() => table.nextPage()}
+                disabled={!table.getCanNextPage()}
+              >
+                Próximo
+              </Button>
+            </div>
+          </div>
+        </>
+      )}
+
+      {error && (
+        <div className='py-4 text-center text-red-500'>
+          <p>Ocorreu um erro ao buscar os dados.</p>
+          <p>{error.message}</p>
         </div>
-        <div className="space-x-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => table.previousPage()}
-            disabled={!table.getCanPreviousPage()}
-          >
-            Anterior
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => table.nextPage()}
-            disabled={!table.getCanNextPage()}
-          >
-            Próximo
-          </Button>
-        </div>
-      </div>
+      )}
     </div>
-  );
+  )
 }
 
-export default SearchTable;
+export default SearchTable

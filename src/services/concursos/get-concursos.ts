@@ -29,7 +29,7 @@ export default async function getConcursos({
     categoria,
     empresa,
     isAdjudicado,
-    interval = { dateStart: formatDate(new Date("2024/01/01")), dateEnd: formatDate(new Date()) },
+    interval = { dateStart: formatDate(new Date("2023/01/01")), dateEnd: formatDate(new Date()) },
     valorCadernoEncargo,
     title,
     useCache = true,
@@ -37,6 +37,8 @@ export default async function getConcursos({
     titulo,
     conteudo,
     type,
+    id,
+    referencia,
     returnFields = DEFAULT_RETURN_FIELDS.join(',')
 }: ConcursoFilters & { returnFields?: string }, err : ErrorDef) {
 
@@ -58,6 +60,8 @@ export default async function getConcursos({
         titulo,
         conteudo,
         type,    
+        id,
+        referencia,
         returnFields
 
     })}`;
@@ -92,7 +96,8 @@ export default async function getConcursos({
         if (maxValorGarantia) params.maxValorGarantia = maxValorGarantia; 
         if(conteudo) params.conteudo = conteudo;
         if(type) params.type = type;
-    
+        if(id) params.id = id;
+        if(referencia) params.referencia = referencia;
 
         // Make the Axios GET request with the params object
         const response = await axios.get("/api/concursos/index", { params });

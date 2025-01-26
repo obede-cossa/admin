@@ -1,14 +1,9 @@
 import getConcursos from "@/services/concursos/get-concursos";
-import { Concurso, ConcursoFilters, ErrorProps } from "@/types/types";
+import { Concurso, ConcursoFilters, ErrorProps, Fields } from "@/types/types";
 import { Dispatch, SetStateAction } from "react";
 import { ConcursoSchema } from "../schemas/schema";
 
-export interface Fields {
-  currentPage: number;
-  nextPageUrl: string;
-  lastPage: number;
-  perPage: number;
-}
+
 
 interface ReturnType{
   parsedRes: ConcursoSchema[];

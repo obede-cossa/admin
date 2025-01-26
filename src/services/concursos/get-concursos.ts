@@ -1,6 +1,6 @@
 import axios from "@/lib/axios";
 import { getFromCache, storeInCache } from "@/store/cache";
-import { formatDate } from "@/utils/DateUtils";
+// import { formatDate } from "@/utils/DateUtils";
 import { AxiosError } from "axios";
 import { Concurso, ConcursoFilters, ErrorProps } from "@/types/types";
 import { SetStateAction } from "react";
@@ -29,10 +29,10 @@ export default async function getConcursos({
     categoria,
     empresa,
     isAdjudicado,
-    interval = { dateStart: formatDate(new Date("2023/01/01")), dateEnd: formatDate(new Date()) },
+    interval = null,
     valorCadernoEncargo,
     title,
-    useCache = true,
+    useCache = false,
     page = 1,
     titulo,
     conteudo,
@@ -101,6 +101,8 @@ export default async function getConcursos({
 
         // Make the Axios GET request with the params object
         const response = await axios.get("/api/concursos/index", { params });
+
+        
         const data = response.data?.data;
 
         // Map the response data based on requested fields

@@ -14,7 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { Fields } from './data/concursos'
+import { Fields } from '@/types/types'
 import { Dispatch, SetStateAction } from 'react'
 
 interface DataTablePaginationProps<TData> {

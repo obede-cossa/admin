@@ -1,0 +1,105 @@
+import { Subscription } from '@/types/types'
+
+export const sampleSubscriptions: Subscription[] = [
+  {
+    id: '1',
+    user_id: 'user_001',
+    user_name: 'John Doe',
+    user_email: 'john.doe@example.com',
+    user_type: 'empresa',
+    plan: 'premium',
+    start_date: '2023-01-01',
+    end_date: '2024-01-01',
+    is_active: true,
+    can_free_trial: false,
+    amount: 99.99,
+    payment_method: 'credit_card',
+    phone_number: '123-456-7890',
+  },
+  {
+    id: '2',
+    user_id: 'user_002',
+    user_name: 'Jane Smith',
+    user_email: 'jane.smith@example.com',
+    user_type: 'individual',
+    plan: 'free',
+    start_date: '2023-02-01',
+    end_date: '2024-02-01',
+    is_active: true,
+    can_free_trial: true,
+    amount: 0,
+    payment_method: 'none',
+    phone_number: '234-567-8901',
+  },
+  {
+    id: '3',
+    user_id: 'user_003',
+    user_name: 'Alice Johnson',
+    user_email: 'alice.johnson@example.com',
+    user_type: 'empresa',
+    plan: 'free_trial',
+    start_date: '2023-03-01',
+    end_date: '2023-04-01',
+    is_active: true,
+    can_free_trial: false,
+    amount: 0,
+    payment_method: 'none',
+    phone_number: '345-678-9012',
+  },
+  {
+    id: '4',
+    user_id: 'user_004',
+    user_name: 'Bob Brown',
+    user_email: 'bob.brown@example.com',
+    user_type: 'empresa',
+    plan: 'premium',
+    start_date: '2023-04-01',
+    end_date: '2024-04-01',
+    is_active: true,
+    can_free_trial: false,
+    amount: 99.99,
+    payment_method: 'paypal',
+    phone_number: '456-789-0123',
+  },
+  {
+    id: '5',
+    user_id: 'user_005',
+    user_name: 'Charlie Davis',
+    user_email: 'charlie.davis@example.com',
+    user_type: 'individual',
+    plan: 'free',
+    start_date: '2023-05-01',
+    end_date: '2024-05-01',
+    is_active: true,
+    can_free_trial: true,
+    amount: 0,
+    payment_method: 'none',
+    phone_number: '567-890-1234',
+  },
+]
+
+export const userTypes = [
+  {
+    label: 'Individual',
+    value: 'individual',
+  },
+  {
+    label: 'Empresa',
+    value: 'empresa',
+  },
+]
+
+export const subscriptionTypes = [
+  {
+    label: 'Free',
+    value: 'free',
+  },
+  {
+    label: 'Free Trial',
+    value: 'free_trial',
+  },
+  {
+    label: 'Premium',
+    value: 'premium',
+  },
+]

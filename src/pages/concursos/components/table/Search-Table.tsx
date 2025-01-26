@@ -73,6 +73,8 @@ export function SearchTable() {
           perPage: 100,
         })
 
+        console.log('Search results:', res.parsedRes)
+
         setData(res.parsedRes.filter((a) => a !== undefined))
       } catch (error) {
         console.error('Search error:', error)

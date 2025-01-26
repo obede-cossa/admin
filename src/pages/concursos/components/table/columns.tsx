@@ -2,7 +2,7 @@ import { ColumnDef } from '@tanstack/react-table'
 
 import { Badge } from '@/components/ui/badge'
 import { Checkbox } from '@/components/ui/checkbox'
-import { DataTableColumnHeader } from './data-table-column-header'
+import { DataTableColumnHeader } from '../../../../components/table/data-table-column-header'
 import { DataTableRowActions } from './/data-table-row-actions'
 
 import { labels } from './data/data'

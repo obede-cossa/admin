@@ -1,3 +1,5 @@
+import { UserType } from "@/store/zustand";
+
 export interface Interval {
     dateStart: string;
     dateEnd: string;
@@ -114,4 +116,37 @@ export interface Noticia {
     updated_at?: Date
     img_url?: string
     categoria?: Categoria
+}
+
+
+export interface Fields {
+  currentPage: number;
+  nextPageUrl: string;
+  lastPage: number;
+  perPage: number;
+}
+
+//Subscritpion types
+export interface Subscription {
+    id?: string
+    user_id: string;
+    user_name: string;
+    user_email: string;
+    user_type: UserType;
+    plan: "free" | "premium" | "free_trial";
+    start_date: Date | string;
+    end_date: Date | string;
+    is_active: boolean;
+    can_free_trial: boolean;
+    amount: number;
+    payment_method: string;
+    phone_number: number | string;
+}
+
+export interface Payment {
+    id: string;
+    subscription_id: string;
+    amount: number;
+    payment_method: string;
+    phone_number: number | string;
 }

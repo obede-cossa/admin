@@ -68,12 +68,12 @@ const router = createBrowserRouter([
         path: 'concurso/adjudicar/:id',
         lazy: async () => ({ Component: (await import('@/pages/concursos/ajudicar/Index.tsx')).default})
       },
-      // {
-      //   path: 'tasks',
-      //   lazy: async () => ({
-      //     Component: (await import('@/pages/tasks')).default,
-      //   }),
-      // },
+      {
+        path: 'subscriptions',
+        lazy: async () => ({
+          Component: (await import('@/pages/subscriptions/Index.tsx')).default,
+        }),
+      },
       // {
       //   path: 'chats',
       //   lazy: async () => ({

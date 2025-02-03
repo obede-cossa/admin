@@ -44,6 +44,15 @@ export const columns: ColumnDef<Subscription>[] = [
     enableHiding: false,
   },
   {
+    accessorKey: 'user_id',
+    header: () => (
+      <></>
+    ),
+    cell: () => <></>,
+    enableSorting: false,
+    enableHiding: true,
+  },
+  {
     accessorKey: 'user_name',
     header: ({ column }) => (
       <DataTableColumnHeader column={column} title='Nome' />
@@ -88,8 +97,8 @@ export const columns: ColumnDef<Subscription>[] = [
       <DataTableColumnHeader column={column} title='Plano' />
     ),
     cell: ({ row }) => (
-      <div className='flex space-x-2'>
-        <span className='max-w-32 truncate font-medium sm:max-w-72 md:max-w-[31rem]'>
+      <div className='flex space-x-2 bg-muted p-2 rounded-lg'>
+        <span className='w-20 truncate font-medium sm:max-w-72 md:max-w-[31rem]'>
           {row.getValue('plan')}
         </span>
         <AlterPlanDialog row={row}/>

@@ -1,5 +1,5 @@
 import Switch1 from '@/components/custom/switch'
-import { AlterValueDialogContext, schema } from '../alter-value-dialog'
+import { AlterValueDialogContext, schema } from '../alter-canfreetrial-dialog'
 import React from 'react'
 import { z } from 'zod'
 import { toast } from '@/components/ui/use-toast'

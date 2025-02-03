@@ -1,5 +1,7 @@
 import { UserType } from "@/store/zustand";
 
+export type Access = 'free' | 'freeTrial' | 'month' | 'semester' | 'year' | 'admin'; 
+
 export interface Interval {
     dateStart: string;
     dateEnd: string;
@@ -133,7 +135,7 @@ export interface Subscription {
     user_name: string;
     user_email: string;
     user_type: UserType;
-    plan: "free" | "premium" | "free_trial";
+    plan: Access;
     start_date: Date | string;
     end_date: Date | string;
     is_active: boolean;

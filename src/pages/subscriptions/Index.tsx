@@ -5,7 +5,7 @@ import { UserNav } from '@/components/user-nav'
 import SubscriptionTable from './components/table/subscription-table'
 import { sampleSubscriptions } from './components/table/data/data'
 import { columns } from './components/table/columns'
-import { AlterValueDialogProvider } from './components/alter-value-dialog'
+import { AlterValueDialogProvider } from './components/alter-canfreetrial-dialog'
 import SubscriptionAnalytics from './components/analytics'
 
 function Index() {

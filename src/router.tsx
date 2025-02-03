@@ -74,6 +74,12 @@ const router = createBrowserRouter([
           Component: (await import('@/pages/subscriptions/Index.tsx')).default,
         }),
       },
+      {
+        path: 'subscriptions/:id',
+        lazy: async () => ({
+          Component: (await import('@/pages/subscriptions/[id]/Index.tsx')).default,
+        }),
+      },
       // {
       //   path: 'chats',
       //   lazy: async () => ({

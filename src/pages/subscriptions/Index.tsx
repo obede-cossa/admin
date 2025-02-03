@@ -4,7 +4,7 @@ import ThemeSwitch from '@/components/theme-switch'
 import { UserNav } from '@/components/user-nav'
 import SubscriptionTable from './components/table/subscription-table'
 import { sampleSubscriptions } from './components/table/data/data'
-import { columns } from './components/table/data/columns'
+import { columns } from './components/table/columns'
 import { AlterValueDialogProvider } from './components/alter-value-dialog'
 import SubscriptionAnalytics from './components/analytics'
 

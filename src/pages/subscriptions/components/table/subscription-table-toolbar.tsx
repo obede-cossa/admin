@@ -5,7 +5,7 @@ import { Button } from '@/components/custom/button'
 import { Input } from '@/components/ui/input'
 import { DataTableViewOptions } from '@/components/table/data-table-view-options'
 import { DataTableFacetedFilter } from '@/components/table/data-table-faceted-filter'
-import { subscriptionTypes, userTypes } from './table/data/data'
+import { subscriptionTypes, userTypes } from './data/data'
 
 // import { priorities, statuses } from '../data/data'
 // import { DataTableFacetedFilter } from './data-table-faceted-filter'

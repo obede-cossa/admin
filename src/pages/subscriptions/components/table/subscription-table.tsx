@@ -1,6 +1,6 @@
 import { Fields } from '@/types/types'
 import React, { useState } from 'react'
-import { SubscriptionTableToolbar } from '../subscription-table-toolbar'
+import { SubscriptionTableToolbar } from './subscription-table-toolbar'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { ColumnDef, ColumnFiltersState, flexRender, getCoreRowModel, getFacetedRowModel, getFacetedUniqueValues, getFilteredRowModel, getPaginationRowModel, getSortedRowModel, SortingState, useReactTable, VisibilityState } from '@tanstack/react-table'
 import { DataTablePagination } from '@/components/table/data-table-pagination'

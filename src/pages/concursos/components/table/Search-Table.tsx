@@ -53,6 +53,7 @@ export function SearchTable() {
     useState<ErrorProps>({ hasError: false, message: '' })
 
   const search = (value: string, filter: string) => {
+    setError({hasError: false, message: ''})
     debouncedSearch(value, filter)
   }
 
@@ -175,7 +176,7 @@ export function SearchTable() {
       </div>
 
       {/* Table */}
-      {!error && (
+      {!error.hasError && (
         <>
           <div className='rounded-md border'>
             <Table>
@@ -256,7 +257,7 @@ export function SearchTable() {
         </>
       )}
 
-      {error && (
+      {error.hasError && (
         <div className='py-4 text-center text-red-500'>
           <p>Ocorreu um erro ao buscar os dados.</p>
           <p>{error.message}</p>

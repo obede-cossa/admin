@@ -1,10 +1,12 @@
 import { ColumnDef } from '@tanstack/react-table'
 
 import { Checkbox } from '@/components/ui/checkbox'
-import { DataTableColumnHeader } from '../../../../../components/table/data-table-column-header'
+import { DataTableColumnHeader } from '../../../../components/table/data-table-column-header'
 
 import { Subscription } from '@/types/types'
-import FreeTrialSwitch from '../free-trial-switch'
+import FreeTrialSwitch from './free-trial-switch'
+import { RowActions } from './data/row-actions'
+import AlterPlanDialog from '../alter-plan-dialog'
 // import { Concurso } from '@/types/types'
 
 export const columns: ColumnDef<Subscription>[] = [
@@ -90,6 +92,7 @@ export const columns: ColumnDef<Subscription>[] = [
         <span className='max-w-32 truncate font-medium sm:max-w-72 md:max-w-[31rem]'>
           {row.getValue('plan')}
         </span>
+        <AlterPlanDialog row={row}/>
       </div>
     ),
   },
@@ -169,4 +172,13 @@ export const columns: ColumnDef<Subscription>[] = [
       </div>
     ),
   },
+  {
+    id: "actions",
+    header: ({ column }) => (
+      <DataTableColumnHeader column={column} title='Acções' />
+    ),
+    cell: ({ row }) => (
+      <RowActions row={row}/>
+    )
+  }
 ]

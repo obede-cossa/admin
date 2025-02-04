@@ -12,7 +12,7 @@ import { useSearchParams } from 'react-router-dom'
 function ConcursosPage() {
 
   const [searchParams, setSearchParams] = useSearchParams(new URLSearchParams());
-  const defaultTab = searchParams.get('current_tab') || "publicados";
+  const defaultTab = searchParams.get('current_tab') || "analytics";
 
   function changeTab(val : string){
     setSearchParams(prev => {

@@ -152,3 +152,15 @@ export interface Payment {
     payment_method: string;
     phone_number: number | string;
 }
+
+export interface Feedback {
+    id: number
+    email: string | null
+    rating: number
+    content: string
+    source: string
+    date: string
+    status: "new" | "viewed" | "solved" | "in_progress" | "rejected"
+}
+  
+  

@@ -38,6 +38,7 @@ import { ErrorProps } from '@/types/types'
 import { debounce } from 'lodash'
 import concursos from './data/concursos'
 import { ConcursoSchema } from './schemas/schema'
+import { LoaderIcon } from 'lucide-react'
 // Define the Zod schema
 
 // Type inference from Zod schema
@@ -49,6 +50,7 @@ export function SearchTable() {
   ] = useState<ConcursoSchema[]>([])
 
   const [searchFilter, setSearchFilter] = useState<string>('empresa')
+  const [loading, setLoading] = useState(false)
   const [error, setError]: [ErrorProps, Dispatch<SetStateAction<ErrorProps>>] =
     useState<ErrorProps>({ hasError: false, message: '' })
 
@@ -67,6 +69,7 @@ export function SearchTable() {
       }
 
       try {
+        setLoading(true)
         const res = await concursos({
           search: queryParams,
           setError,
@@ -74,13 +77,14 @@ export function SearchTable() {
           perPage: 100,
         })
 
-        console.log('Search results:', res.parsedRes)
-
         setData(res.parsedRes.filter((a) => a !== undefined))
       } catch (error) {
         console.error('Search error:', error)
         // Optionally handle error (clear data, show error message, etc.)
         setData([])
+      }
+      finally{
+        setLoading(false)
       }
     }, 500), // 500ms delay
     [] // Empty dependency array means this is created only once
@@ -199,7 +203,14 @@ export function SearchTable() {
                 ))}
               </TableHeader>
               <TableBody>
-                {table.getRowModel().rows?.length ? (
+                {loading && 
+                <TableRow>
+                  <TableCell colSpan={100} className='pl-6'>
+                      <LoaderIcon className='animate-spin'/>
+                  </TableCell>
+                </TableRow>
+                }
+                {!loading && table.getRowModel().rows?.length ? (
                   table.getRowModel().rows.map((row) => (
                     <TableRow
                       key={row.id}

@@ -98,6 +98,12 @@ const router = createBrowserRouter([
           Component: (await import('@/pages/users/Index.tsx')).default,
         }),
       },
+      {
+        path: 'feedbacks',
+        lazy: async () => ({
+          Component: (await import('@/pages/feedbacks/Index.tsx')).default,
+        }),
+      },
       // {
       //   path: 'analysis',
       //   lazy: async () => ({

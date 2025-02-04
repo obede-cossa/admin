@@ -1,7 +1,8 @@
 import {
   FileBoxIcon,
   User,
-  CreditCard
+  CreditCard,
+  ReplyAll
 
 } from 'lucide-react'
 
@@ -110,17 +111,18 @@ export const sidelinks: SideLink[] = [
   //     },
   //   ],
   // },
-  // {
-  //   title: 'Analysis',
-  //   label: '',
-  //   href: '/analysis',
-  //   icon: <IconChartHistogram size={18} />,
-  // },
+
   {
     title: 'Subscrições',
     label: '',
     href: '/subscriptions',
     icon: <CreditCard size={18} />,
+  },
+  {
+    title: 'Feedback',
+    label: '',
+    href: '/feedbacks',
+    icon: <ReplyAll size={18} />,
   },
   // {
   //   title: 'Error Pages',

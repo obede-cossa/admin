@@ -29,7 +29,7 @@ function AlterPlanDialog<TData>({row}: Props<TData>) {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="icon" className='size-8'>
+        <Button variant="ghost" size="icon" className='size-8'>
             <Replace className='size-4'/>
         </Button>
       </DialogTrigger>

@@ -7,6 +7,7 @@ import { Subscription } from '@/types/types'
 import FreeTrialSwitch from './free-trial-switch'
 import { RowActions } from './data/row-actions'
 import AlterPlanDialog from '../alter-plan-dialog'
+import { Badge } from '@/components/ui/badge'
 // import { Concurso } from '@/types/types'
 
 export const columns: ColumnDef<Subscription>[] = [
@@ -97,12 +98,12 @@ export const columns: ColumnDef<Subscription>[] = [
       <DataTableColumnHeader column={column} title='Plano' />
     ),
     cell: ({ row }) => (
-      <div className='flex space-x-2 bg-muted p-2 rounded-lg'>
-        <span className='w-20 truncate font-medium sm:max-w-72 md:max-w-[31rem]'>
+      <Badge variant="secondary">
+        <span className='w-12 truncate font-medium sm:max-w-72 md:max-w-[31rem]'>
           {row.getValue('plan')}
         </span>
         <AlterPlanDialog row={row}/>
-      </div>
+      </Badge>
     ),
   },
   {

@@ -7,7 +7,7 @@ import SubscriptionTable from './components/table/subscription-table'
 import { columns } from './components/table/columns'
 import { AlterValueDialogProvider } from './components/alter-canfreetrial-dialog'
 import SubscriptionAnalytics from './components/analytics'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import getSubscriptionsList from '@/services/subscriptions/get-subscriptions-list'
 import { Fields, Subscription } from '@/types/types'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -25,8 +25,7 @@ function Index() {
   const [loading, setLoading] = useState(false)
 
 
-  useEffect(()=>{
-    async function fetchData(){ 
+  const getData = useCallback(async ()=>{
       try {        
         setLoading(true)
         const response = await getSubscriptionsList()
@@ -60,9 +59,11 @@ function Index() {
       }finally{
         setLoading(false)
       }
-    }
-    fetchData()
-  },[]);
+  },[pageDetails.currentPage, pageDetails.perPage]);
+
+  useEffect(()=>{
+    getData()
+  }, [getData])
 
   return (
     <Layout>

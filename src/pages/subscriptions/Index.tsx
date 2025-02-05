@@ -3,12 +3,36 @@ import { Search } from '@/components/search'
 import ThemeSwitch from '@/components/theme-switch'
 import { UserNav } from '@/components/user-nav'
 import SubscriptionTable from './components/table/subscription-table'
-import { sampleSubscriptions } from './components/table/data/data'
+// import { sampleSubscriptions } from './components/table/data/data'
 import { columns } from './components/table/columns'
 import { AlterValueDialogProvider } from './components/alter-canfreetrial-dialog'
 import SubscriptionAnalytics from './components/analytics'
+import { useEffect, useState } from 'react'
+import getSubscriptionsList from '@/services/subscriptions/get-subscriptions-list'
+import { Subscription } from '@/types/types'
+import { Skeleton } from '@/components/ui/skeleton'
 
 function Index() {
+
+  const [data, setData] = useState<Subscription[]>([])
+  const [loading, setLoading] = useState(false)
+
+  useEffect(()=>{
+    async function fetchData(){ 
+      try {        
+        setLoading(true)
+        const response = await getSubscriptionsList()
+        setData(response.data);
+        console.log(response.data)
+      } catch (error) {
+        console.log(error)
+      }finally{
+        setLoading(false)
+      }
+    }
+    fetchData()
+  },[]);
+
   return (
     <Layout>
       <Layout.Header sticky>
@@ -33,12 +57,18 @@ function Index() {
             <SubscriptionAnalytics/>
         </div>
 
-        <AlterValueDialogProvider>
-            <SubscriptionTable
-                columns={columns}
-                data={sampleSubscriptions}
-            />
-        </AlterValueDialogProvider>
+        {loading && 
+          <Skeleton className='w-full h-60'/>
+        }
+
+        {!loading && <>
+          <AlterValueDialogProvider>
+              <SubscriptionTable
+                  columns={columns}
+                  data={data}
+              />
+          </AlterValueDialogProvider>
+        </>}
         
       </Layout.Body>
     </Layout>

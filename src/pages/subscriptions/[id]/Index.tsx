@@ -2,8 +2,31 @@ import { Layout } from '@/components/custom/layout'
 import { Search } from '@/components/search'
 import ThemeSwitch from '@/components/theme-switch'
 import { UserNav } from '@/components/user-nav'
+import getSubscriptionId, {type Subscription} from '@/services/subscriptions/get-subscription-id'
+import { useEffect, useState } from 'react'
+import { useParams } from 'react-router-dom'
+import { SubscriptionCard } from './components/subscription-card'
 
 function Index() {
+  const [data, setData] = useState<Subscription | null>(null);
+  const { id } = useParams();
+
+  useEffect(() => { 
+
+    async function fetchData() {
+      try {
+        const response = await getSubscriptionId({id : id || '-1'});
+        setData(response);
+      } catch (error) {
+        console.log(error);
+      }
+    }
+
+    fetchData();
+
+  }, []); 
+
+
   return (
     <Layout>
       <Layout.Header sticky>
@@ -14,16 +37,23 @@ function Index() {
         </div>
       </Layout.Header>
 
-      <div className='mb-2 flex items-center justify-between space-y-2'>
+
+      <Layout.Body>
+        
+      <div className='mb-2 flex items-center justify-between space-y-2 '>
         <div>
           <h2 className='text-2xl font-bold tracking-tight'>
             Subscrições da entidade{' '}
-            <span className='underline'>Dário Mazuze</span>
+            <span className='underline'>{id}</span>
           </h2>
         </div>
       </div>
 
-      <Layout.Body></Layout.Body>
+      <div> 
+        <h2>Subscrição corrente</h2>
+        <SubscriptionCard subscription={data}/>
+      </div>
+      </Layout.Body>
     </Layout>
   )
 }

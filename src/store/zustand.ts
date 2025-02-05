@@ -2,7 +2,7 @@
 import {create} from 'zustand';
 import { persist } from 'zustand/middleware';
 
-export type UserType = "individual" | "empresa"
+export type UserType = "individual" | "empresa" | 'admin'
 export interface UserProps{
   id: string
   name: string

@@ -15,9 +15,11 @@ export default async function fetchUser() : Promise<void>{
         console.log(res)
         const {user } : { user: UserProps } = res.data
         
-        if (user) {
+        if (user.tipo === 'admin') {
           setState({user}); // Dados do usuário
           // console.log(user)
+        }else{
+          setState({user: null})
         }
       } catch (error : any) {
 

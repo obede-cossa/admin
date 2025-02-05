@@ -11,9 +11,25 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { useUserStore } from '@/store/zustand'
+import logout from '@/services/auth/logout';
+import { toast } from './ui/use-toast';
 
 export function UserNav() {
   const { user } = useUserStore();
+
+  async function handleLogout(){
+    if(user)
+      try {
+        await logout({email: user?.email});
+        window.location.href = import.meta.env.VITE_HUB_PATH;
+      } catch (error) {
+        toast({
+          title: "Error",
+          description: "Um erro ocorreu ao fazer o logout. Por favor, tente novamente",
+          variant: "destructive"
+        });
+      }
+  }
 
   return (
     <DropdownMenu>
@@ -53,10 +69,16 @@ export function UserNav() {
           <DropdownMenuItem>New Team</DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem>
-          Log out
-          <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
-        </DropdownMenuItem>
+        <Button 
+        asChild 
+        variant="ghost"
+        onClick={handleLogout}
+        >
+          <DropdownMenuItem>
+            Log out
+            <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
+          </DropdownMenuItem>
+        </Button>
       </DropdownMenuContent>
     </DropdownMenu>
   )

@@ -9,20 +9,51 @@ import { AlterValueDialogProvider } from './components/alter-canfreetrial-dialog
 import SubscriptionAnalytics from './components/analytics'
 import { useEffect, useState } from 'react'
 import getSubscriptionsList from '@/services/subscriptions/get-subscriptions-list'
-import { Subscription } from '@/types/types'
+import { Fields, Subscription } from '@/types/types'
 import { Skeleton } from '@/components/ui/skeleton'
 
 function Index() {
 
   const [data, setData] = useState<Subscription[]>([])
+  const [pageDetails, setPageDetails] = useState<Fields>({
+    currentPage: 1,
+    lastPage: 0,
+    nextPageUrl: '',
+    perPage: 10,
+  })
+
   const [loading, setLoading] = useState(false)
+
 
   useEffect(()=>{
     async function fetchData(){ 
       try {        
         setLoading(true)
         const response = await getSubscriptionsList()
+
+        //Set Data
         setData(response.data);
+
+        // set page details
+        setPageDetails(prevDetails => {
+
+          const newDetails : Fields = { ...prevDetails, ...{
+            currentPage: response.current_page!,
+            lastPage: response.last_page!,
+            nextPageUrl: response.next_page_url!,
+            perPage: response.per_page!
+          } };
+          
+          // Only update if there are actual changes
+          const hasChanges = 
+            newDetails.currentPage !== prevDetails.currentPage ||
+            newDetails.lastPage !== prevDetails.lastPage ||
+            newDetails.nextPageUrl !== prevDetails.nextPageUrl ||
+            newDetails.perPage !== prevDetails.perPage;
+  
+          return hasChanges ? newDetails : prevDetails;
+        });
+
         console.log(response.data)
       } catch (error) {
         console.log(error)
@@ -66,6 +97,8 @@ function Index() {
               <SubscriptionTable
                   columns={columns}
                   data={data}
+                  pageDetails={pageDetails}
+                  setPageDetails={setPageDetails}
               />
           </AlterValueDialogProvider>
         </>}

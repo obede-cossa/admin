@@ -11,7 +11,7 @@ interface ReturnType{
 }
 
  const concursos = async ({ setError, page = 1, perPage = 10, search }: { setError: Dispatch<SetStateAction<ErrorProps>>, page: number, perPage: number,   search?: ConcursoFilters }): Promise<ReturnType>=> {
-    const returnFields = "id,titulo,empresa,valorGarantiaBancaria,moedaGarantia,categoria,dataPublicacao,dataTermino,valorCaderno,referencia,lote,type";
+    const returnFields = "id,titulo,empresa,valorGarantiaBancaria,moedaGarantia,categoria,dataPublicacao,dataTermino,valorCaderno,referencia,lote,type,isAdjudicado,isCanceled";
 
     console.log(search)
     const res = await getConcursos(
@@ -39,6 +39,7 @@ interface ReturnType{
       
       const obj : any = {}
 
+
       for (const item of split) {
         if(item === 'categoria'){
           obj[item] = val.categoria?.name
@@ -46,6 +47,8 @@ interface ReturnType{
         }
         obj[item] = val[item as keyof Partial<Concurso>];
       }
+
+      obj.estado = val.isAdjudicado ? 'A' : val.isCanceled ? 'C' : 'P' 
 
       return obj as ConcursoSchema;      
     })

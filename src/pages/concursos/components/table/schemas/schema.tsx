@@ -17,7 +17,8 @@ export const concursoSchema = z.object({
     valorCaderno: z.string().optional(), // Input Number
     referencia: z.string().optional(), // Input
     lote: z.string().optional(), // Input
-    type: z.enum(["Público", "Privado"]).optional()
+    type: z.enum(["Público", "Privado"]).optional(),
+    estado: z.enum(['P', 'C', 'A'])
 })
 
 export type ConcursoSchema = z.infer<typeof concursoSchema>

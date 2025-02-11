@@ -49,7 +49,7 @@ export function SearchTable() {
     Dispatch<SetStateAction<ConcursoSchema[]>>,
   ] = useState<ConcursoSchema[]>([])
 
-  const [searchFilter, setSearchFilter] = useState<string>('empresa')
+  const [searchFilter, setSearchFilter] = useState<string>('referencia')
   const [loading, setLoading] = useState(false)
   const [error, setError]: [ErrorProps, Dispatch<SetStateAction<ErrorProps>>] =
     useState<ErrorProps>({ hasError: false, message: '' })

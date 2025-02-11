@@ -9,6 +9,7 @@ import { Dispatch, SetStateAction, useEffect, useState } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { getConcurso } from '@/services/concursos/get-concursos'
 import Loader from '@/components/loader'
+import AdjucacaoPreviewer from './components/adjudicacao-previewer'
 
 function CompleteView() {
   const [activeTab, setActiveTab] = useState('details')
@@ -56,6 +57,11 @@ function CompleteView() {
     {data && !error.hasError && !isLoading && <>
 
     <div className="container mx-auto px-4 py-8">
+
+      {data.isAdjudicado === 1 && (
+        <AdjucacaoPreviewer data={data.adjudicacao!} title={data.titulo!} />
+      )}
+
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <Card className="col-span-1 lg:col-span-2">
           <CardHeader>

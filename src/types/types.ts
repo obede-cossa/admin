@@ -48,7 +48,7 @@ export interface Concurso {
     updatedBy?: string;
     referencia?: string;
     isCanceled?: boolean;
-    isAdjudicado?: boolean;
+    isAdjudicado?: boolean | number;
     concorrentesElegiveis?: string; // Change type as needed (could be string, array, etc.)
     moedaGarantia?: string;
     tipoProduto?: string;
@@ -58,6 +58,15 @@ export interface Concurso {
     categoria_id?: string; // Change type as needed (could be number)
     categoria?: Categoria;
     tipoConcurso?: "Público" | "Privado"
+    adjudicacao?: Adjudicacao
+}
+
+export interface Adjudicacao {
+    dataAdjudicacao: Date | string
+    empresaAdjudicada: string
+    moedaAdjudicado: string
+    motivoAdjudicacao: string
+    valorPropostaAdjudicado:string
 }
 
 // Response type for individual Concurso preview Object

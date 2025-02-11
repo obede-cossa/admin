@@ -31,7 +31,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
-import { useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import {
   Select,
   SelectContent,
@@ -40,6 +40,10 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import createAdjudicacao from '@/services/concursos/create-adjudicação'
+import { toast } from '@/components/ui/use-toast'
+import { AxiosError } from 'axios'
+import Loader from '@/components/loader'
+import { formatDate } from '@/utils/DateUtils'
 
 const formSchema = z.object({
   motivoAdjudicacao: z.string().min(1, 'Motivo is required'),
@@ -54,6 +58,8 @@ const formSchema = z.object({
 
 export default function AdjudicacaoForm() {
   const { id } = useParams()
+
+  const navigate = useNavigate();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -70,13 +76,35 @@ export default function AdjudicacaoForm() {
     try {
         const formData = new FormData();
         Object.entries(values).forEach(([key, value]) => {
-            formData.append(key, value instanceof Date ? value.toISOString() : value.toString());
+            formData.append(key, value instanceof Date ? formatDate(value) : value.toString());
         });
         
         await createAdjudicacao(formData)
-      console.log('created')
-      form.reset()
-    } catch (error) {
+        toast({
+          title: "Sucesso",
+          description: "Concurso adjudicado com sucesso!"
+        })
+
+        form.reset()
+        navigate('/concurso/' + id)
+
+    } catch (error : unknown) {
+
+      if(error instanceof AxiosError){
+
+        toast({
+          title: "Erro",
+          description: error.response?.data?.message
+        })
+
+        form.setError('root', {
+          message: error.response?.data?.message,
+        })
+      }
+      toast({
+        title: "Erro",
+        description: "Um erro inseperado ocorreu. Por favor, tente novamente!"
+      })
       console.error('Failed to create adjudicacao:', error)
     }
   }
@@ -221,8 +249,11 @@ export default function AdjudicacaoForm() {
             <input type='hidden' {...form.register('concurso_id')} />
           </form>
           <CardFooter className='mt-4'>
+            <CardDescription>
+              {form.formState.errors.root?.message}
+            </CardDescription>
             <Button type='submit' onClick={form.handleSubmit(onSubmit)}>
-              Submit
+              {form.formState.isSubmitting ? <Loader/> : "Submeter"}
             </Button>
           </CardFooter>
         </Form>

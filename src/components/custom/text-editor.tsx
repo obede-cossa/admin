@@ -12,7 +12,7 @@ interface Props {
 export const TextEditor = forwardRef<MDXEditorMethods, Props>(({ onChange, onBlur, value }, ref) => {
   return (
     <MDXEditor
-      markdown={value || "Conteudo"}
+      markdown={value || ""}
       plugins={ALL_PLUGINS}
       contentEditableClassName="prose bg-white w-full"
       className="shadow-lg p-4 w-full"

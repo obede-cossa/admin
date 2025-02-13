@@ -44,6 +44,7 @@ import { toast } from '@/components/ui/use-toast'
 import { AxiosError } from 'axios'
 import Loader from '@/components/loader'
 import { formatDate } from '@/utils/DateUtils'
+import { TextEditor } from '@/components/custom/text-editor'
 
 const formSchema = z.object({
   motivoAdjudicacao: z.string().min(1, 'Motivo is required'),
@@ -119,19 +120,27 @@ export default function AdjudicacaoForm() {
         <ScrollArea className="h-[calc(90vh)] pb-10 pr-4">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className='space-y-8'>
+
             <FormField
               control={form.control}
               name='motivoAdjudicacao'
-              render={({ field }) => (
+              render={({field})=>(
                 <FormItem>
-                  <FormLabel>Motivo</FormLabel>
+                  <FormLabel>Motivo/Detalhes:</FormLabel>
+
                   <FormControl>
-                    <Input placeholder='Enter motivo' {...field} />
+                    <TextEditor 
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      ref={field.ref}
+                      value={field.value}
+                    />
                   </FormControl>
-                  <FormMessage />
+                  <FormMessage/>
                 </FormItem>
               )}
             />
+            
             <FormField
               control={form.control}
               name='dataAdjudicacao'

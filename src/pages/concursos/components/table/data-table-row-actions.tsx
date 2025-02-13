@@ -14,7 +14,6 @@ import { Link } from 'react-router-dom'
 import deleteConcurso from '@/services/concursos/delete-concurso'
 import { toast } from '@/components/ui/use-toast'
 
-
 interface DataTableRowActionsProps<TData> {
   row: Row<TData>
 }
@@ -22,23 +21,22 @@ interface DataTableRowActionsProps<TData> {
 export function DataTableRowActions<TData>({
   row,
 }: DataTableRowActionsProps<TData>) {
-
-  async function deleteAction(){
+  async function deleteAction() {
     try {
-      const res = await deleteConcurso(row.getValue('id'));
+      const res = await deleteConcurso(row.getValue('id'))
 
       toast({
-        title: "Apagado",
-        description: res.message
+        title: 'Apagado',
+        description: res.message,
       })
 
-      window.location.reload();
+      window.location.reload()
     } catch (error) {
       console.log(error)
       toast({
-        title: "Erro",
-        description: "Erro ao apagar o concurso. Tente novamente"
-      })      
+        title: 'Erro',
+        description: 'Erro ao apagar o concurso. Tente novamente',
+      })
     }
   }
   return (
@@ -54,30 +52,26 @@ export function DataTableRowActions<TData>({
       </DropdownMenuTrigger>
       <DropdownMenuContent align='end' className='w-[160px]'>
         <DropdownMenuItem asChild>
-          <Link to={"/concurso/"+ row.getValue('id')}>
-            Visualizar
-          </Link>
+          <Link to={'/concurso/' + row.getValue('id')}>Visualizar</Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
-          <Link to={"/concurso/edit/"+ row.getValue('id')}>
-            Edit
-          </Link>
+          <Link to={'/concurso/edit/' + row.getValue('id')}>Edit</Link>
         </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        {row.getValue('estado') !== 'A' && (
+          <DropdownMenuItem asChild>
+            <Link to={'/concurso/adjudicar/' + row.getValue('id')}>
+              Adjudicar
+            </Link>
+          </DropdownMenuItem>
+        )}
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
-          <Link to={"/concurso/adjudicar/" + row.getValue('id') }>
-            Adjudicar
-          </Link>
+          <Link to={'/concurso/cancelar/' + row.getValue('id')}>Cancelar</Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem>
-            Cancelar
-        </DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem
-        onClick={deleteAction}
-        >
+        <DropdownMenuItem onClick={deleteAction}>
           Delete
           <DropdownMenuShortcut>⌘⌫</DropdownMenuShortcut>
         </DropdownMenuItem>

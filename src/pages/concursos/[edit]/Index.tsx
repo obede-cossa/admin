@@ -112,6 +112,7 @@ function Index() {
   return (
     <div className="w-full h-full overflow-y-auto">
 
+{/* A edição é relativa ao tipo de concurso (adjudicado, normal, cancelado) */}
         {isLoading && !error.hasError && <Loader/>}
 
         {!isLoading && !error.hasError &&         

@@ -169,9 +169,10 @@ export interface Feedback {
     content: string
     source: string
     date: string
-    status: "new" | "viewed" | "solved" | "in_progress" | "rejected"
+    status: FeedbackStatus
 }
-  
+
+export type FeedbackStatus = "new" | "viewed" | "in_progress" | "solved" | "rejected";
   
 export interface PaginatedResponse<T> {
     current_page: number;

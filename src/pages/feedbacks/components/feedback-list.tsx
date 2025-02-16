@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import type { Feedback } from "@/types/types"
 import FeedbackItem from "./feedback-item"
 import FeedbackDetails from "./feedback-details"
@@ -8,73 +8,141 @@ import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { ScrollArea } from "@/components/ui/scroll-area"
+import getFeedbacks from "@/services/feedbacks/get-feedbacks"
+import { toast } from "@/components/ui/use-toast"
+import { AxiosError } from "axios"
+import { editFeedbackStatus } from "@/services/feedbacks/edit-feedbacks"
+import { deleteFeedback } from "@/services/feedbacks/delete-feedbacks"
+import Loader from "@/components/loader"
 
-const initialFeedbacks: Feedback[] = [
-  {
-    id: 1,
-    email: "john@example.com",
-    rating: 4,
-    content: "Great service, but could improve the UI",
-    source: "Search Engine",
-    date: "2023-05-01",
-    status: "new",
-  },
-  {
-    id: 2,
-    email: null,
-    rating: 2,
-    content: "Experienced issues during checkout",
-    source: "Social Media",
-    date: "2023-05-03",
-    status: "viewed",
-  },
-  {
-    id: 3,
-    email: "sarah@example.com",
-    rating: 5,
-    content: "Excellent product, very satisfied",
-    source: "Friend Recommendation",
-    date: "2023-05-05",
-    status: "solved",
-  },
-  {
-    id: 4,
-    email: "anonymous@example.com",
-    rating: 3,
-    content: "Average experience, nothing special",
-    source: "Online Ad",
-    date: "2023-05-02",
-    status: "in_progress",
-  },
-  {
-    id: 5,
-    email: "mike@example.com",
-    rating: 1,
-    content: "Very disappointed with the service",
-    source: "Direct Traffic",
-    date: "2023-05-06",
-    status: "rejected",
-  },
-]
+// const initialFeedbacks: Feedback[] = [
+//   {
+//     id: 1,
+//     email: "john@example.com",
+//     rating: 4,
+//     content: "Great service, but could improve the UI",
+//     source: "Search Engine",
+//     date: "2023-05-01",
+//     status: "new",
+//   },
+//   {
+//     id: 2,
+//     email: null,
+//     rating: 2,
+//     content: "Experienced issues during checkout",
+//     source: "Social Media",
+//     date: "2023-05-03",
+//     status: "viewed",
+//   },
+//   {
+//     id: 3,
+//     email: "sarah@example.com",
+//     rating: 5,
+//     content: "Excellent product, very satisfied",
+//     source: "Friend Recommendation",
+//     date: "2023-05-05",
+//     status: "solved",
+//   },
+//   {
+//     id: 4,
+//     email: "anonymous@example.com",
+//     rating: 3,
+//     content: "Average experience, nothing special",
+//     source: "Online Ad",
+//     date: "2023-05-02",
+//     status: "in_progress",
+//   },
+//   {
+//     id: 5,
+//     email: "mike@example.com",
+//     rating: 1,
+//     content: "Very disappointed with the service",
+//     source: "Direct Traffic",
+//     date: "2023-05-06",
+//     status: "rejected",
+//   },
+// ]
 
 export default function FeedbackList() {
-  const [feedbacks, setFeedbacks] = useState<Feedback[]>(initialFeedbacks)
+  const [feedbacks, setFeedbacks] = useState<Feedback[]>([]);
   const [selectedFeedback, setSelectedFeedback] = useState<Feedback | null>(null)
   const [activeTab, setActiveTab] = useState("all")
   const [ratingFilter, setRatingFilter] = useState<string>("all")
   const [search, setSearch] = useState<string>("")
+  const [loading, setLoading] = useState(false)
 
-  const handleDelete = (id: number) => {
-    setFeedbacks(feedbacks.filter((f) => f.id !== id))
-    if (selectedFeedback?.id === id) setSelectedFeedback(null)
+  const handleDelete = async (id: number) => {
+    const cache = selectedFeedback!;
+    try {
+      setFeedbacks(feedbacks.filter((f) => f.id !== id))
+      if (selectedFeedback?.id === id) setSelectedFeedback(null);
+
+      await deleteFeedback({id});
+
+      toast({
+        title: "Sucesso",
+        description: "Feedback removido com sucesso"
+      })
+    } catch (error) {
+      setFeedbacks(prev=> [...prev, cache]);
+      toast({
+        title: "Erro",
+        description: "Ocorreu um erro ao apagar feedback",
+        variant: "destructive"
+      })
+
+    }
+    
   }
 
-  const handleStatusChange = (id: number, newStatus: Feedback["status"]) => {
-    setFeedbacks(feedbacks.map((f) => (f.id === id ? { ...f, status: newStatus } : f)))
-    if (selectedFeedback?.id === id) {
-      setSelectedFeedback({ ...selectedFeedback, status: newStatus })
+  const handleStatusChange = async (id: number, newStatus: Feedback["status"], prevStatus : Feedback["status"]) => {
+    try {      
+      
+      setFeedbacks(feedbacks.map((f) => (f.id === id ? { ...f, status: newStatus } : f)))
+      if (selectedFeedback?.id === id) {
+        setSelectedFeedback({ ...selectedFeedback, status: newStatus })
+      }
+      await editFeedbackStatus({status: newStatus, id});
+      toast({
+        title: "Alterado com sucesso",
+        description: "Status alterado com sucesso!"
+      })
+    } catch (error) {
+      setFeedbacks(feedbacks.map((f) => (f.id === id ? { ...f, status: prevStatus } : f)))
+      if (selectedFeedback?.id === id) {
+        setSelectedFeedback({ ...selectedFeedback, status: prevStatus })
+      }
+
+      toast({
+        title: "Erro",
+        description: "Ocorreu um erro ao alterar o estado",
+        variant: "destructive"
+      })
+
     }
   }
+
+  useEffect(()=>{
+    async function get(){
+      try {
+        setLoading(true)
+        const data = await getFeedbacks();
+        setFeedbacks(data);
+      } catch (error : unknown) {
+
+        if(error instanceof AxiosError)
+          toast({
+            title: "Erro",
+            description: error.response?.data.message,
+            variant: "destructive",
+            duration: 20000
+          })
+      } finally{
+        setLoading(false)
+      }
+    }
+    get();
+  }, [])
 
   const filteredFeedbacks = feedbacks
     .filter((f) => activeTab === "all" || f.status === activeTab)
@@ -123,7 +191,9 @@ export default function FeedbackList() {
       <ScrollArea className="w-full h-96">
 
         <div className="space-y-4">
-          {filteredFeedbacks.map((feedback) => (
+          {loading && <Loader/>}
+          
+          {!loading && filteredFeedbacks.map((feedback) => (
             <FeedbackItem
               key={feedback.id}
               feedback={feedback}
@@ -138,7 +208,7 @@ export default function FeedbackList() {
           {selectedFeedback ? (
             <FeedbackDetails
               feedback={selectedFeedback}
-              onStatusChange={(newStatus) => handleStatusChange(selectedFeedback.id, newStatus)}
+              onStatusChange={(newStatus) => handleStatusChange(selectedFeedback.id, newStatus, selectedFeedback.status)}
             />
           ) : (
             <div className="text-center text-gray-500 mt-8">Select a feedback to view details</div>

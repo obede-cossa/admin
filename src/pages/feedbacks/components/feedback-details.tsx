@@ -1,5 +1,5 @@
 import type { Feedback } from "@/types/types"
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card"
+import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui/card"
 import { Star } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -36,10 +36,10 @@ export default function FeedbackDetails({ feedback, onStatusChange }: FeedbackDe
             ))}
           </span>
         </CardTitle>
-        <CardDescription className="flex items-center justify-between">
+        <div className="flex items-center justify-between text-zinc-500">
           <span>Submitted on {feedback.date}</span>
           <Badge className={statusColors[feedback.status]}>{feedback.status.replace("_", " ")}</Badge>
-        </CardDescription>
+        </div>
       </CardHeader>
       <CardContent>
         <div className="space-y-4">

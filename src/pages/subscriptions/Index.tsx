@@ -7,13 +7,16 @@ import SubscriptionTable from './components/table/subscription-table'
 import { columns } from './components/table/columns'
 import { AlterValueDialogProvider } from './components/alter-canfreetrial-dialog'
 import SubscriptionAnalytics from './components/analytics'
-import { useCallback, useEffect, useState } from 'react'
+import { Dispatch, SetStateAction, useCallback, useEffect, useState } from 'react'
 import getSubscriptionsList from '@/services/subscriptions/get-subscriptions-list'
-import { Fields, Subscription } from '@/types/types'
+import { ErrorProps, Fields, Subscription } from '@/types/types'
 import { Skeleton } from '@/components/ui/skeleton'
 
 function Index() {
 
+  const [error, setError]: [ErrorProps, Dispatch<SetStateAction<ErrorProps>>] =
+    useState<ErrorProps>({ hasError: false, message: '' })
+  
   const [data, setData] = useState<Subscription[]>([])
   const [pageDetails, setPageDetails] = useState<Fields>({
     currentPage: 1,
@@ -28,7 +31,10 @@ function Index() {
   const getData = useCallback(async ()=>{
       try {        
         setLoading(true)
-        const response = await getSubscriptionsList()
+        const response = await getSubscriptionsList({
+            page: pageDetails.currentPage,
+            perPage: pageDetails.perPage
+          })
 
         //Set Data
         setData(response.data);
@@ -53,9 +59,9 @@ function Index() {
           return hasChanges ? newDetails : prevDetails;
         });
 
-        console.log(response.data)
       } catch (error) {
         console.log(error)
+        setError({ hasError: true, message: 'Failed to fetch data' })
       }finally{
         setLoading(false)
       }
@@ -93,7 +99,9 @@ function Index() {
           <Skeleton className='w-full h-60'/>
         }
 
-        {!loading && <>
+        {error.hasError && <p className='text-destructive'>{error.message}</p>}
+
+        {!loading && !error.hasError && <>
           <AlterValueDialogProvider>
               <SubscriptionTable
                   columns={columns}

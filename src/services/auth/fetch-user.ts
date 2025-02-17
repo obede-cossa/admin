@@ -20,6 +20,7 @@ export default async function fetchUser() : Promise<void>{
           // console.log(user)
         }else{
           setState({user: null})
+          throw new Error("Not Allowed")
         }
       } catch (error : any) {
 

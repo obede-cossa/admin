@@ -10,9 +10,11 @@ export interface SubscriptionData {
     subscriptionTrends: {
       date: string
       free: number
-      premium: number
+      expired: number
       freeTrial: number
+      month: number
+      semester: number
+      year: number
     }[]
   }
-  
   

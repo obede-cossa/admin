@@ -29,8 +29,10 @@ export default function SubscriptionAnalytics() {
       setError(null)
       try {
         const analyticsData = await fetchAnalyticsData()
+        analyticsData.subscriptionTrends = Object.values(analyticsData.subscriptionTrends); 
         setData(analyticsData)
       } catch (err : unknown) {
+        console.log(err)
         if(err instanceof AxiosError)
           setError(err.response?.data.message)
         else
@@ -39,6 +41,7 @@ export default function SubscriptionAnalytics() {
     }
     loadData()
   }, [])
+
 
   if (!data) return <div>
     <Loader/>
@@ -154,29 +157,41 @@ export default function SubscriptionAnalytics() {
             <CardHeader className='p-4'>
               <CardTitle>Tendências</CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className='w-fit h-fit'>
               <ChartContainer
                 config={{
                   free: {
                     label: 'Free',
                     color: '#ffffff',
                   },
-                  premium: {
-                    label: 'Premium',
+                  free_trial: {
+                    label: 'Free Trial',
+                    color: '#ffff00',
+                  },
+                  month: {
+                    label: 'Mensal',
+                    color: '#00ffaa',
+                  },
+                  semester: {
+                    label: 'Semestral',
+                    color: '#00ffcc',
+                  },
+                  year: {
+                    label: 'Anual',
+                    color: '#00ffee',
+                  },
+                  expired: {
+                    label: 'Expirado',
                     color: '#ff0000',
                   },
-                  freeTrial: {
-                    label: 'Free Trial',
-                    color: '#00ffff',
-                  },
                 }}
-                className='h-[400px]'
+                className='min-h-[400px]'
               >
                 <ResponsiveContainer width='100%' height='100%'>
                   <LineChart data={data.subscriptionTrends}>
                     <CartesianGrid strokeDasharray='3 3' />
                     <XAxis dataKey='date' />
-                    <YAxis />
+                    <YAxis/>
                     <ChartTooltip content={<ChartTooltipContent />} />
                     <Legend />
                     <Line
@@ -187,15 +202,33 @@ export default function SubscriptionAnalytics() {
                     />
                     <Line
                       type='monotone'
-                      dataKey='premium'
-                      stroke='var(--color-premium)'
-                      name='Premium'
+                      dataKey='free_trial'
+                      stroke='var(--color-free_trial)'
+                      name='Free Trial'
                     />
                     <Line
                       type='monotone'
-                      dataKey='freeTrial'
-                      stroke='var(--color-freeTrial)'
-                      name='Free Trial'
+                      dataKey='month'
+                      stroke='var(--color-month)'
+                      name='Mensal'
+                    />
+                    <Line
+                      type='monotone'
+                      dataKey='semester'
+                      stroke='var(--color-semester)'
+                      name='Semestral'
+                    />
+                  <Line
+                      type='monotone'
+                      dataKey='year'
+                      stroke='var(--color-year)'
+                      name='Anual'
+                    />
+                  <Line
+                      type='monotone'
+                      dataKey='expired'
+                      stroke='var(--color-expired)'
+                      name='Expirado'
                     />
                   </LineChart>
                 </ResponsiveContainer>

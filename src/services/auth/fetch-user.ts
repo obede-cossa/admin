@@ -3,7 +3,6 @@ import axios from "@/lib/axios";
 
 export default async function fetchUser() : Promise<void>{
     const { setState } = useUserStore;
-    console.log("fetching user")
     try {
 
         const res = await axios.get('/api/user', {

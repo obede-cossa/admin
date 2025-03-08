@@ -24,6 +24,12 @@ import Loader from '@/components/loader'
 export default function SubscriptionAnalytics() {
   const [data, setData] = useState<SubscriptionData | null>(null)
   const [error, setError] = useState<string | null>(null)
+
+  const formatter = new Intl.NumberFormat('en-US', { 
+    style: 'currency', 
+    currency: 'MZN'   
+  });
+
   useEffect(() => {
     async function loadData() {
       setError(null)
@@ -133,7 +139,7 @@ export default function SubscriptionAnalytics() {
               </CardHeader>
               <CardContent>
                 <p className='text-2xl font-semibold'>
-                  {data.totalMonetized.toLocaleString()}MZN
+                  {formatter.format(data.totalMonetized)}
                 </p>
               </CardContent>
             </Card>

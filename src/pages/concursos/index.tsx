@@ -20,8 +20,6 @@ function ConcursosPage() {
       return prev;
     })
   }
-  
-
 
   return (
     <Layout>

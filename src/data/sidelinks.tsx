@@ -2,8 +2,8 @@ import {
   FileBoxIcon,
   User,
   CreditCard,
-  ReplyAll
-
+  ReplyAll,
+  LayoutDashboard
 } from 'lucide-react'
 
 export interface NavLink {
@@ -18,15 +18,15 @@ export interface SideLink extends NavLink {
 }
 
 export const sidelinks: SideLink[] = [
-  // {
-  //   title: 'Dashboard',
-  //   label: '',
-  //   href: '/',
-  //   icon: <IconLayoutDashboard size={18} />,
-  // },
+  {
+    title: 'Dashboard',
+    label: '',
+    href: '/',
+    icon: <LayoutDashboard size={18} />,
+  },
   {
     title: "Concursos",
-    href: "/",
+    href: "/concurso",
     icon: <FileBoxIcon size={18}/>
   },  
   // {

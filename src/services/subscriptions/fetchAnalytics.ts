@@ -5,7 +5,7 @@ export async function fetchAnalyticsData(): Promise<SubscriptionData> {
   
   try {
     const data = await axios.get('/api/subscriptions/stats');
-    console.log(data)
+    // console.log(data)
     return data.data;
   } catch (error) {
     throw error;

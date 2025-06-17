@@ -60,7 +60,7 @@ const formSchema = z.object({
 export default function AdjudicacaoForm() {
   const { id } = useParams()
 
-  const navigate = useNavigate();
+  const navigate = useNavigate()
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -75,27 +75,27 @@ export default function AdjudicacaoForm() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     try {
-        const formData = new FormData();
-        Object.entries(values).forEach(([key, value]) => {
-            formData.append(key, value instanceof Date ? formatDate(value) : value.toString());
-        });
-        
-        await createAdjudicacao(formData)
+      const formData = new FormData()
+      Object.entries(values).forEach(([key, value]) => {
+        formData.append(
+          key,
+          value instanceof Date ? formatDate(value) : value.toString()
+        )
+      })
+
+      await createAdjudicacao(formData)
+      toast({
+        title: 'Sucesso',
+        description: 'Concurso adjudicado com sucesso!',
+      })
+
+      form.reset()
+      navigate('/concurso/' + id)
+    } catch (error: unknown) {
+      if (error instanceof AxiosError) {
         toast({
-          title: "Sucesso",
-          description: "Concurso adjudicado com sucesso!"
-        })
-
-        form.reset()
-        navigate('/concurso/' + id)
-
-    } catch (error : unknown) {
-
-      if(error instanceof AxiosError){
-
-        toast({
-          title: "Erro",
-          description: error.response?.data?.message
+          title: 'Erro',
+          description: error.response?.data?.message,
         })
 
         form.setError('root', {
@@ -103,8 +103,8 @@ export default function AdjudicacaoForm() {
         })
       }
       toast({
-        title: "Erro",
-        description: "Um erro inseperado ocorreu. Por favor, tente novamente!"
+        title: 'Erro',
+        description: 'Um erro inseperado ocorreu. Por favor, tente novamente!',
       })
       console.error('Failed to create adjudicacao:', error)
     }
@@ -117,155 +117,154 @@ export default function AdjudicacaoForm() {
         <CardDescription>Preencha os detalhes da adjudicação.</CardDescription>
       </CardHeader>
       <CardContent>
-        <ScrollArea className="h-[calc(90vh)] pb-10 pr-4">
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className='space-y-8'>
+        <ScrollArea className='h-[calc(90vh)] pb-10 pr-4'>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className='space-y-8'>
+              <FormField
+                control={form.control}
+                name='motivoAdjudicacao'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Motivo/Detalhes:</FormLabel>
 
-            <FormField
-              control={form.control}
-              name='motivoAdjudicacao'
-              render={({field})=>(
-                <FormItem>
-                  <FormLabel>Motivo/Detalhes:</FormLabel>
-
-                  <FormControl>
-                    <TextEditor 
-                      onChange={field.onChange}
-                      onBlur={field.onBlur}
-                      ref={field.ref}
-                      value={field.value}
-                    />
-                  </FormControl>
-                  <FormMessage/>
-                </FormItem>
-              )}
-            />
-            
-            <FormField
-              control={form.control}
-              name='dataAdjudicacao'
-              render={({ field }) => (
-                <FormItem className='flex flex-col'>
-                  <FormLabel>Data</FormLabel>
-                  <Popover>
-                    <PopoverTrigger asChild>
-                      <FormControl>
-                        <Button
-                          variant={'outline'}
-                          className={cn(
-                            'w-[240px] pl-3 text-left font-normal',
-                            !field.value && 'text-muted-foreground'
-                          )}
-                        >
-                          {field.value ? (
-                            format(field.value, 'PPP')
-                          ) : (
-                            <span>Pick a date</span>
-                          )}
-                          <CalendarIcon className='ml-auto h-4 w-4 opacity-50' />
-                        </Button>
-                      </FormControl>
-                    </PopoverTrigger>
-                    <PopoverContent className='w-auto p-0' align='start'>
-                      <Calendar
-                        mode='single'
-                        selected={field.value}
-                        onSelect={field.onChange}
-                        disabled={(date) =>
-                          date > new Date() || date < new Date('1900-01-01')
-                        }
-                        initialFocus
-                      />
-                    </PopoverContent>
-                  </Popover>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name='empresaAdjudicada'
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Empresa</FormLabel>
-                  <FormControl>
-                    <Input placeholder='Enter empresa' {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name='valorPropostaAdjudicado'
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Valor Proposta</FormLabel>
-                  <FormControl>
-                    <Input
-                      type='number'
-                      placeholder='Enter value'
-                      {...field}
-                      onChange={(e) =>
-                        field.onChange(parseFloat(e.target.value))
-                      }
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name='moedaAdjudicado'
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Moeda</FormLabel>
-                  <FormControl>
-                    <Input placeholder='Enter currency' {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name='moedaAdjudicado'
-              render={({ field }) => (
-                <FormItem>
-                  <Select
-                    onValueChange={field.onChange}
-                    defaultValue={field.value}
-                    disabled={form.formState.isLoading}
-                  >
                     <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder='Selecione a Moeda de Garantia' />
-                      </SelectTrigger>
+                      <TextEditor
+                        onChange={field.onChange}
+                        onBlur={field.onBlur}
+                        ref={field.ref}
+                        value={field.value}
+                      />
                     </FormControl>
-                    <SelectContent>
-                      <SelectItem value='mzn'>MZN</SelectItem>
-                      <SelectItem value='usd'>USD</SelectItem>
-                      <SelectItem value='eur'>EUR</SelectItem>
-                      <SelectItem value='zar'>ZAR</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <input type='hidden' {...form.register('concurso_id')} />
-          </form>
-          <CardFooter className='mt-4'>
-            <CardDescription>
-              {form.formState.errors.root?.message}
-            </CardDescription>
-            <Button type='submit' onClick={form.handleSubmit(onSubmit)}>
-              {form.formState.isSubmitting ? <Loader/> : "Submeter"}
-            </Button>
-          </CardFooter>
-        </Form>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name='dataAdjudicacao'
+                render={({ field }) => (
+                  <FormItem className='flex flex-col'>
+                    <FormLabel>Data</FormLabel>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <FormControl>
+                          <Button
+                            variant={'outline'}
+                            className={cn(
+                              'w-[240px] pl-3 text-left font-normal',
+                              !field.value && 'text-muted-foreground'
+                            )}
+                          >
+                            {field.value ? (
+                              format(field.value, 'PPP')
+                            ) : (
+                              <span>Pick a date</span>
+                            )}
+                            <CalendarIcon className='ml-auto h-4 w-4 opacity-50' />
+                          </Button>
+                        </FormControl>
+                      </PopoverTrigger>
+                      <PopoverContent className='w-auto p-0' align='start'>
+                        <Calendar
+                          mode='single'
+                          selected={field.value}
+                          onSelect={field.onChange}
+                          disabled={(date) =>
+                            date > new Date() || date < new Date('1900-01-01')
+                          }
+                          initialFocus
+                        />
+                      </PopoverContent>
+                    </Popover>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name='empresaAdjudicada'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Empresa</FormLabel>
+                    <FormControl>
+                      <Input placeholder='Enter empresa' {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name='valorPropostaAdjudicado'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Valor Proposta</FormLabel>
+                    <FormControl>
+                      <Input
+                        type='number'
+                        placeholder='Enter value'
+                        {...field}
+                        onChange={(e) =>
+                          field.onChange(parseFloat(e.target.value))
+                        }
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name='moedaAdjudicado'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Moeda</FormLabel>
+                    <FormControl>
+                      <Input placeholder='Enter currency' {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name='moedaAdjudicado'
+                render={({ field }) => (
+                  <FormItem>
+                    <Select
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}
+                      disabled={form.formState.isLoading}
+                    >
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder='Selecione a Moeda de Garantia' />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value='mzn'>MZN</SelectItem>
+                        <SelectItem value='usd'>USD</SelectItem>
+                        <SelectItem value='eur'>EUR</SelectItem>
+                        <SelectItem value='zar'>ZAR</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <input type='hidden' {...form.register('concurso_id')} />
+            </form>
+            <CardFooter className='mt-4'>
+              <CardDescription>
+                {form.formState.errors.root?.message}
+              </CardDescription>
+              <Button type='submit' onClick={form.handleSubmit(onSubmit)}>
+                {form.formState.isSubmitting ? <Loader /> : 'Submeter'}
+              </Button>
+            </CardFooter>
+          </Form>
         </ScrollArea>
       </CardContent>
     </Card>

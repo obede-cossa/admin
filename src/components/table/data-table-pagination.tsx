@@ -26,7 +26,7 @@ interface DataTablePaginationProps<TData> {
 export function DataTablePagination<TData>({
   table,
   pageDetails,
-  setPageDetails
+  setPageDetails,
 }: DataTablePaginationProps<TData>) {
   return (
     <div className='flex items-center justify-between overflow-auto px-2'>

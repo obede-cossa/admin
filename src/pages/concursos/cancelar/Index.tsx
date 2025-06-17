@@ -34,7 +34,7 @@ const formSchema = z.object({
 export default function CancelarForm() {
   const { id } = useParams()
 
-  const navigate = useNavigate();
+  const navigate = useNavigate()
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -45,27 +45,24 @@ export default function CancelarForm() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     try {
-        const formData = new FormData();
-        Object.entries(values).forEach(([key, value]) => {
-            formData.append(key, value);
-        });
-        
-        await createCancelamento(formData)
+      const formData = new FormData()
+      Object.entries(values).forEach(([key, value]) => {
+        formData.append(key, value)
+      })
+
+      await createCancelamento(formData)
+      toast({
+        title: 'Sucesso',
+        description: 'Concurso cancelado com sucesso!',
+      })
+
+      form.reset()
+      navigate('/concurso/' + id)
+    } catch (error: unknown) {
+      if (error instanceof AxiosError) {
         toast({
-          title: "Sucesso",
-          description: "Concurso cancelado com sucesso!"
-        })
-
-        form.reset()
-        navigate('/concurso/' + id)
-
-    } catch (error : unknown) {
-
-      if(error instanceof AxiosError){
-
-        toast({
-          title: "Erro",
-          description: error.response?.data?.message
+          title: 'Erro',
+          description: error.response?.data?.message,
         })
 
         form.setError('root', {
@@ -73,8 +70,8 @@ export default function CancelarForm() {
         })
       }
       toast({
-        title: "Erro",
-        description: "Um erro inseperado ocorreu. Por favor, tente novamente!"
+        title: 'Erro',
+        description: 'Um erro inseperado ocorreu. Por favor, tente novamente!',
       })
       console.error('Failed to create cancelamento:', error)
     }
@@ -87,40 +84,39 @@ export default function CancelarForm() {
         <CardDescription>Preencha os detalhes do cancelamento.</CardDescription>
       </CardHeader>
       <CardContent>
-        <ScrollArea className="h-[calc(90vh)] pb-10 pr-4">
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className='space-y-8'>
+        <ScrollArea className='h-[calc(90vh)] pb-10 pr-4'>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className='space-y-8'>
+              <FormField
+                control={form.control}
+                name='motivoCancelamento'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Motivo/Detalhes:</FormLabel>
 
-            <FormField
-              control={form.control}
-              name='motivoCancelamento'
-              render={({field})=>(
-                <FormItem>
-                  <FormLabel>Motivo/Detalhes:</FormLabel>
-
-                  <FormControl>
-                    <TextEditor 
-                      onChange={field.onChange}
-                      onBlur={field.onBlur}
-                      ref={field.ref}
-                      value={field.value}
-                    />
-                  </FormControl>
-                  <FormMessage/>
-                </FormItem>
-              )}
-            />            
-            <input type='hidden' {...form.register('concurso_id')} />
-          </form>
-          <CardFooter className='mt-4'>
-            <CardDescription>
-              {form.formState.errors.root?.message}
-            </CardDescription>
-            <Button type='submit' onClick={form.handleSubmit(onSubmit)}>
-              {form.formState.isSubmitting ? <Loader/> : "Submeter"}
-            </Button>
-          </CardFooter>
-        </Form>
+                    <FormControl>
+                      <TextEditor
+                        onChange={field.onChange}
+                        onBlur={field.onBlur}
+                        ref={field.ref}
+                        value={field.value}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <input type='hidden' {...form.register('concurso_id')} />
+            </form>
+            <CardFooter className='mt-4'>
+              <CardDescription>
+                {form.formState.errors.root?.message}
+              </CardDescription>
+              <Button type='submit' onClick={form.handleSubmit(onSubmit)}>
+                {form.formState.isSubmitting ? <Loader /> : 'Submeter'}
+              </Button>
+            </CardFooter>
+          </Form>
         </ScrollArea>
       </CardContent>
     </Card>

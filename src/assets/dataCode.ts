@@ -1,4 +1,10 @@
-import { randFirstName, randLastName, randJobTitle, randSentence, randParagraph } from '@ngneat/falso'
+import {
+  randFirstName,
+  randLastName,
+  randJobTitle,
+  randSentence,
+  randParagraph,
+} from '@ngneat/falso'
 
 export function toggleBg(index: number) {
   return index % 2 ? '#f5f5f5' : 'white'
@@ -15,7 +21,7 @@ export function user(index = 0) {
     initials: `${firstName.substring(0, 1)}${lastName.substring(0, 1)}`,
     jobTitle: randJobTitle(),
     description: randSentence({ length: 1 }).join(' '),
-    longText: randParagraph({ length: 2 }).join('\n')
+    longText: randParagraph({ length: 2 }).join('\n'),
   }
 }
 

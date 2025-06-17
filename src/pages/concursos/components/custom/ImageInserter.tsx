@@ -8,7 +8,6 @@
 //     const [loading, setLoading] = useState(false)
 //     const [imgSrc, setImgSrc] = useState<string | null >(null)
 
-
 //     function parseImage(file : Blob){
 
 //         try {
@@ -16,7 +15,7 @@
 
 //             const fileReader = new FileReader();
 //             fileReader.readAsDataURL(file);
-    
+
 //             fileReader.onloadend = (e : ProgressEvent<FileReader>)=>{
 //                 const result = e.target?.result;
 
@@ -27,7 +26,7 @@
 //             fileReader.onerror = ()=>{
 //                 console.error("Erro ao ler imagem")
 //             }
-            
+
 //         } catch (error) {
 //             console.error(error)
 //         } finally{
@@ -59,11 +58,11 @@
 //           <FormItem className='my-2 max-w-64 md:w-full'>
 //             <FormLabel className=''>Insira uma imagem:</FormLabel>
 //             <FormControl>
-//               <Input 
+//               <Input
 //                 onBlur={field.onBlur}
-//               type='file' 
-//               ref={field.ref} 
-//               multiple={false} 
+//               type='file'
+//               ref={field.ref}
+//               multiple={false}
 //               accept="image/png, image/jpeg, image/svg+xml"
 //               onChange={(e)=>{
 //                   const file = e.target?.files?.[0]

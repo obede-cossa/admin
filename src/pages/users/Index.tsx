@@ -8,17 +8,15 @@ import Analytics from './components/analytics'
 import TodosUsers from './(todos users)/TodosUsers'
 
 function Index() {
+  const [searchParams, setSearchParams] = useSearchParams(new URLSearchParams())
+  const defaultTab = searchParams.get('current_tab') || 'analytics'
 
-  
-    const [searchParams, setSearchParams] = useSearchParams(new URLSearchParams());
-    const defaultTab = searchParams.get('current_tab') || "analytics";
-  
-    function changeTab(val : string){
-      setSearchParams(prev => {
-        prev.set("current_tab", val);
-        return prev;
-      })
-    }
+  function changeTab(val: string) {
+    setSearchParams((prev) => {
+      prev.set('current_tab', val)
+      return prev
+    })
+  }
 
   return (
     <Layout>
@@ -40,7 +38,6 @@ function Index() {
           </div>
         </div>
 
-
         <Tabs
           orientation='vertical'
           defaultValue={defaultTab}
@@ -48,27 +45,32 @@ function Index() {
         >
           <div className='w-full overflow-x-auto pb-2'>
             <TabsList>
-              <TabsTrigger onClick={()=>changeTab("analytics")} value='analytics'>Analíticas</TabsTrigger>
-              <TabsTrigger onClick={()=>changeTab("all")} value='all'>Gerir Usuários</TabsTrigger>
-              <TabsTrigger onClick={()=>changeTab("create")} value='create'>Criar Usuário</TabsTrigger>
+              <TabsTrigger
+                onClick={() => changeTab('analytics')}
+                value='analytics'
+              >
+                Analíticas
+              </TabsTrigger>
+              <TabsTrigger onClick={() => changeTab('all')} value='all'>
+                Gerir Usuários
+              </TabsTrigger>
+              <TabsTrigger onClick={() => changeTab('create')} value='create'>
+                Criar Usuário
+              </TabsTrigger>
             </TabsList>
           </div>
 
           <TabsContent value='analytics'>
-            <Analytics/>
+            <Analytics />
           </TabsContent>
 
           <TabsContent value='all'>
             {/* <Todos/> */}
-            <TodosUsers/>
+            <TodosUsers />
           </TabsContent>
 
-          <TabsContent value='create'>
-            {/* <Create/> */}
-          </TabsContent>
-
+          <TabsContent value='create'>{/* <Create/> */}</TabsContent>
         </Tabs>
-
       </Layout.Body>
     </Layout>
   )

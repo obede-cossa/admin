@@ -46,9 +46,7 @@ export const columns: ColumnDef<Subscription>[] = [
   },
   {
     accessorKey: 'user_id',
-    header: () => (
-      <></>
-    ),
+    header: () => <></>,
     cell: () => <></>,
     enableSorting: false,
     enableHiding: true,
@@ -98,11 +96,11 @@ export const columns: ColumnDef<Subscription>[] = [
       <DataTableColumnHeader column={column} title='Plano' />
     ),
     cell: ({ row }) => (
-      <Badge variant="secondary">
+      <Badge variant='secondary'>
         <span className='w-12 truncate font-medium sm:max-w-72 md:max-w-[31rem]'>
           {row.getValue('plan')}
         </span>
-        <AlterPlanDialog row={row}/>
+        <AlterPlanDialog row={row} />
       </Badge>
     ),
   },
@@ -165,14 +163,17 @@ export const columns: ColumnDef<Subscription>[] = [
     ),
     cell: ({ row }) => (
       <div className='flex space-x-2'>
-        <FreeTrialSwitch checked={row.getValue('can_free_trial')}/>
+        <FreeTrialSwitch checked={row.getValue('can_free_trial')} />
       </div>
     ),
   },
   {
     accessorKey: 'phone_number',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Número de celular (pagamento)' />
+      <DataTableColumnHeader
+        column={column}
+        title='Número de celular (pagamento)'
+      />
     ),
     cell: ({ row }) => (
       <div className='flex space-x-2'>
@@ -183,12 +184,10 @@ export const columns: ColumnDef<Subscription>[] = [
     ),
   },
   {
-    id: "actions",
+    id: 'actions',
     header: ({ column }) => (
       <DataTableColumnHeader column={column} title='Acções' />
     ),
-    cell: ({ row }) => (
-      <RowActions row={row}/>
-    )
-  }
+    cell: ({ row }) => <RowActions row={row} />,
+  },
 ]

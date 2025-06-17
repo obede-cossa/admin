@@ -18,7 +18,7 @@
 
 // import { format } from 'date-fns'
 import { Button } from '@/components/custom/button'
-import {TextEditor} from '@/components/custom/text-editor'
+import { TextEditor } from '@/components/custom/text-editor'
 import { Checkbox } from '@/components/ui/checkbox'
 import {
   Form,
@@ -51,78 +51,74 @@ import { formatDate } from '@/utils/DateUtils'
 import getCategorias, { Categoria } from '@/services/concursos/get-categorias'
 import { toast } from '@/components/ui/use-toast'
 
-
 function Create() {
   const form = useForm<FormDataConcurso>({
     resolver: zodResolver(concursosSchema),
     defaultValues: {
-      titulo: "Concurso Empresarial",
-      empresa: "Empresa A"
-    }
+      titulo: 'Concurso Empresarial',
+      empresa: 'Empresa A',
+    },
   })
   const [categorias, setCategorias] = useState<Categoria[]>([])
 
-  useEffect(()=>{
+  useEffect(() => {
     setCategorias(getCategorias(30, 'concurso'))
-  },[])
+  }, [])
 
-useEffect(()=>{
-  console.log(form.formState.errors)
-}, [form.formState])
+  useEffect(() => {
+    console.log(form.formState.errors)
+  }, [form.formState])
 
   async function onSubmit() {
     try {
+      const formData = new FormData()
 
-      const formData = new FormData();
-
-      const fields = form.getValues();
+      const fields = form.getValues()
       // Append all fields to FormData
-      const keys = Object.keys(fields) as (keyof FormDataConcurso)[];
+      const keys = Object.keys(fields) as (keyof FormDataConcurso)[]
 
       keys.forEach((key) => {
-        formData.append(key, fields[key] as string | Blob );
-      });
+        formData.append(key, fields[key] as string | Blob)
+      })
 
-      formData.append('hasGarantiaBancaria', Number(fields.valorGarantiaBancaria) > 0 ? "1" : "0")
-      
+      formData.append(
+        'hasGarantiaBancaria',
+        Number(fields.valorGarantiaBancaria) > 0 ? '1' : '0'
+      )
 
       parseBooleanToFormData(formData, 'isLimited')
       parseBooleanToFormData(formData, 'novo')
 
-      
       parseToDateFormData(formData, 'dataPublicacao')
-      parseToDateFormData(formData, 'dataTermino')      
+      parseToDateFormData(formData, 'dataTermino')
 
-
-      await createConcurso(formData);
+      await createConcurso(formData)
 
       toast({
-        title: "Criado!",
-        description: "Concurso criado com sucesso!",
-        variant: "default"
+        title: 'Criado!',
+        description: 'Concurso criado com sucesso!',
+        variant: 'default',
       })
 
       form.reset()
-    } catch (error : any) {
-
-      form.setError("root",{
-        message: error.message
+    } catch (error: any) {
+      form.setError('root', {
+        message: error.message,
       })
       toast({
-        title: "Erro!",
-        description: "Um erro ocorreu: " + error.message,
-        variant: "destructive"
+        title: 'Erro!',
+        description: 'Um erro ocorreu: ' + error.message,
+        variant: 'destructive',
       })
-
     }
   }
   return (
     <div className='mx-auto max-w-3xl'>
-      <Form 
-      {...form}
-
-      >
-        <form onSubmit={form.handleSubmit(onSubmit)} encType="multipart/form-data">
+      <Form {...form}>
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          encType='multipart/form-data'
+        >
           <FormField
             control={form.control}
             name='titulo'
@@ -152,12 +148,11 @@ useEffect(()=>{
                   Empresa
                 </FormLabel>
                 <Input
-                    placeholder='....'
-                    type='text'
-                    {...field}
-                    disabled={form.formState.isLoading}
-
-                  />
+                  placeholder='....'
+                  type='text'
+                  {...field}
+                  disabled={form.formState.isLoading}
+                />
                 <FormMessage />
               </FormItem>
             )}
@@ -175,7 +170,8 @@ useEffect(()=>{
                     Tipo De Concurso
                   </FormLabel>
                   <Select
-                    onValueChange={field.onChange} defaultValue={field.value}
+                    onValueChange={field.onChange}
+                    defaultValue={field.value}
                     disabled={form.formState.isLoading}
                   >
                     <FormControl>
@@ -188,7 +184,7 @@ useEffect(()=>{
                       <SelectItem value='Privado'>Privado</SelectItem>
                     </SelectContent>
                   </Select>
-                  <FormMessage/>
+                  <FormMessage />
                 </FormItem>
               )}
             />
@@ -203,7 +199,8 @@ useEffect(()=>{
                     Categoria
                   </FormLabel>
                   <Select
-                    onValueChange={field.onChange} defaultValue={field.value}
+                    onValueChange={field.onChange}
+                    defaultValue={field.value}
                     disabled={form.formState.isLoading}
                   >
                     <FormControl>
@@ -212,7 +209,11 @@ useEffect(()=>{
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {categorias.map(val=> <SelectItem key={val.name} value={`${val.id}`}>{val.name}</SelectItem>)}
+                      {categorias.map((val) => (
+                        <SelectItem key={val.name} value={`${val.id}`}>
+                          {val.name}
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
                 </FormItem>
@@ -228,7 +229,12 @@ useEffect(()=>{
                 <FormItem className='my-2 max-w-64 md:w-full'>
                   <FormLabel className=''>Objecto do Concurso:</FormLabel>
                   <FormControl>
-                    <Input placeholder='' type='text' className='' {...field} disabled={form.formState.isLoading}
+                    <Input
+                      placeholder=''
+                      type='text'
+                      className=''
+                      {...field}
+                      disabled={form.formState.isLoading}
                     />
                   </FormControl>
                   <FormMessage />
@@ -243,13 +249,11 @@ useEffect(()=>{
                 <FormItem className='my-2 max-w-64 md:w-full'>
                   <FormControl>
                     <div className='flex items-start gap-2'>
-                      
                       <FormControl>
                         <Checkbox
                           checked={field.value}
                           onCheckedChange={field.onChange}
                           disabled={form.formState.isLoading}
-
                         />
                       </FormControl>
                       <div className='grid grow gap-2'>
@@ -270,7 +274,6 @@ useEffect(()=>{
           </div>
           <Separator />
 
-
           <Separator />
 
           <div className='my-8'>
@@ -278,17 +281,17 @@ useEffect(()=>{
             <FormField
               control={form.control}
               name='conteudo'
-              render={({field})=>(
+              render={({ field }) => (
                 <FormItem>
                   <FormControl>
-                    <TextEditor 
+                    <TextEditor
                       onChange={field.onChange}
                       onBlur={field.onBlur}
                       ref={field.ref}
                       value={field.value}
                     />
                   </FormControl>
-                  <FormMessage/>
+                  <FormMessage />
                 </FormItem>
               )}
             />
@@ -309,29 +312,26 @@ useEffect(()=>{
                     placeholder='Indica os concorrentes elegíveis'
                     disabled={form.formState.isLoading}
                     {...field}
-                    />
+                  />
                 </FormControl>
 
                 <FormMessage />
               </FormItem>
             )}
-            />
+          />
 
           <Separator />
 
-          <div className='my-8 flex items-center justify-evenly flex-wrap'>
+          <div className='my-8 flex flex-wrap items-center justify-evenly'>
+            <FormField
+              control={form.control}
+              name='dataPublicacao'
+              render={({ field }) => (
+                <FormItem className='flex flex-col'>
+                  <FormLabel>Data de Publicação</FormLabel>
+                  <Input type='datetime-local' {...field} />
 
-          <FormField
-            control={form.control}
-            name='dataPublicacao'
-            render={({ field }) => (
-              <FormItem className="flex flex-col">
-                <FormLabel>Data de Publicação</FormLabel>
-                <Input 
-                type='datetime-local' 
-                {...field}/>
-
-                {/* <Popover>
+                  {/* <Popover>
                   <PopoverTrigger asChild>
                     <FormControl>
                       <Button
@@ -362,24 +362,19 @@ useEffect(()=>{
                     />
                   </PopoverContent>
                 </Popover> */}
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-
-
-          <FormField
-            control={form.control}
-            name='dataTermino'
-            render={({ field }) => (
-              <FormItem className="flex flex-col">
-                <FormLabel>Data de Término</FormLabel>
-                <Input 
-                type='datetime-local' 
-                {...field}
-                />
-                {/* <Popover>
+            <FormField
+              control={form.control}
+              name='dataTermino'
+              render={({ field }) => (
+                <FormItem className='flex flex-col'>
+                  <FormLabel>Data de Término</FormLabel>
+                  <Input type='datetime-local' {...field} />
+                  {/* <Popover>
                   <PopoverTrigger asChild>
                     <FormControl>
                       <Button
@@ -410,11 +405,10 @@ useEffect(()=>{
                     />
                   </PopoverContent>
                 </Popover> */}
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
           </div>
 
           <Separator />
@@ -481,14 +475,14 @@ useEffect(()=>{
                       <select
                         className='peer inline-flex h-full appearance-none items-center rounded-none rounded-e-lg border border-input bg-background pe-8 ps-3 text-sm text-muted-foreground transition-shadow hover:bg-accent hover:text-accent-foreground focus:z-10 focus-visible:border-ring focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/20 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50'
                         aria-label='Moeda de Garantia'
-                        onChange={(e)=>{
-                          form.setValue("moedaGarantia", e.target.value)
+                        onChange={(e) => {
+                          form.setValue('moedaGarantia', e.target.value)
                         }}
                         disabled={form.formState.isLoading}
                       >
-                        <option value="mzn">MZN</option>
-                        <option value="usd">USD</option>
-                        <option value="mt">MT</option>
+                        <option value='mzn'>MZN</option>
+                        <option value='usd'>USD</option>
+                        <option value='mt'>MT</option>
                       </select>
                       <span className='pointer-events-none absolute inset-y-0 end-0 z-10 flex h-full w-9 items-center justify-center text-muted-foreground/80 peer-disabled:opacity-50'>
                         <ChevronDown
@@ -515,64 +509,73 @@ useEffect(()=>{
                   Valor do Caderno de Encargos:
                 </FormLabel>
                 <FormControl>
-                  <Input placeholder='' type='number' className='' {...field}  disabled={form.formState.isLoading}
+                  <Input
+                    placeholder=''
+                    type='number'
+                    className=''
+                    {...field}
+                    disabled={form.formState.isLoading}
                   />
                 </FormControl>
                 <FormMessage />
               </FormItem>
             )}
-          /> 
-
-          <FormField
-              control={form.control}
-              name='novo'
-              render={({ field }) => (
-                <FormItem className='my-4 w-full bg-slate-800 p-8 rounded-lg'>
-                  <FormControl>
-                    <div className='flex items-start gap-2'>
-                      
-                      <FormControl>
-                        <Checkbox
-                          id='checkbox-10'
-                          checked={field.value}
-                          onCheckedChange={(e)=>{
-                            console.log(e)
-                            field.onChange(e)
-                          }}
-                          disabled={form.formState.isLoading}
-
-                        />
-                      </FormControl>
-                      <div className='grid grow gap-2'>
-                        <FormLabel htmlFor='checkbox-10'>Declarar como Novo </FormLabel>
-                        <p
-                          id='checkbox-08-description'
-                          className='text-xs text-muted-foreground'
-                        >
-                          Quando declarado como novo, vai aparecer no topo de todas as pesquisas
-                        </p>
-                      </div>
-                    </div>
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
           />
 
-          <div className='my-8 flex items-end gap-4 flex-col'>
+          <FormField
+            control={form.control}
+            name='novo'
+            render={({ field }) => (
+              <FormItem className='my-4 w-full rounded-lg bg-slate-800 p-8'>
+                <FormControl>
+                  <div className='flex items-start gap-2'>
+                    <FormControl>
+                      <Checkbox
+                        id='checkbox-10'
+                        checked={field.value}
+                        onCheckedChange={(e) => {
+                          console.log(e)
+                          field.onChange(e)
+                        }}
+                        disabled={form.formState.isLoading}
+                      />
+                    </FormControl>
+                    <div className='grid grow gap-2'>
+                      <FormLabel htmlFor='checkbox-10'>
+                        Declarar como Novo{' '}
+                      </FormLabel>
+                      <p
+                        id='checkbox-08-description'
+                        className='text-xs text-muted-foreground'
+                      >
+                        Quando declarado como novo, vai aparecer no topo de
+                        todas as pesquisas
+                      </p>
+                    </div>
+                  </div>
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <div className='my-8 flex flex-col items-end gap-4'>
             <Button type='submit' size='lg' className='flex items-center gap-4'>
-              {form.formState.isSubmitting ? <Loader/> : <>
-                <PlusCircleIcon />
-                Criar Concurso
-              </>}
+              {form.formState.isSubmitting ? (
+                <Loader />
+              ) : (
+                <>
+                  <PlusCircleIcon />
+                  Criar Concurso
+                </>
+              )}
             </Button>
-                          
+
             {form.formState.errors.root && (
-              <div className="text-red-700 w-full text-center py-1 font-bold flex items-center justify-center gap-2">
-                {form.formState.errors.root?.message} <InfoIcon/>
+              <div className='flex w-full items-center justify-center gap-2 py-1 text-center font-bold text-red-700'>
+                {form.formState.errors.root?.message} <InfoIcon />
               </div>
             )}
-
           </div>
         </form>
       </Form>
@@ -580,22 +583,20 @@ useEffect(()=>{
   )
 }
 
-export function parseToDateFormData(formData: FormData, key: string){
-  const rawValue = formData.get(key);
+export function parseToDateFormData(formData: FormData, key: string) {
+  const rawValue = formData.get(key)
   if (typeof rawValue === 'string') {
-    const dateValue = new Date(rawValue);
-    formData.set(key, formatDate(dateValue));
+    const dateValue = new Date(rawValue)
+    formData.set(key, formatDate(dateValue))
   } else {
-    formData.set(key, formatDate(new Date())); // Fallback if the value is not a string
+    formData.set(key, formatDate(new Date())) // Fallback if the value is not a string
   }
-  
 }
 
-export function parseBooleanToFormData(formData: FormData, key: string){
-  if(!formData.get(key))
-    return formData.set(key, "0")
+export function parseBooleanToFormData(formData: FormData, key: string) {
+  if (!formData.get(key)) return formData.set(key, '0')
 
-  return formData.set(key, "1")
+  return formData.set(key, '1')
 }
 
 export default Create

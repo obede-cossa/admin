@@ -1,7 +1,20 @@
 import { Checkbox } from '@/components/ui/checkbox'
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
 import { FormDataEditConcurso } from '@/schemas/concursos-schema'
 import getCategorias from '@/services/concursos/get-categorias'
@@ -9,23 +22,32 @@ import { UseFormReturn } from 'react-hook-form'
 import { TextEditor } from '@/components/custom/text-editor'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover'
 import { Button } from '@/components/custom/button'
-import { CalendarIcon, ChevronDown, InfoIcon, SaveIcon } from 'lucide-react';
+import { CalendarIcon, ChevronDown, InfoIcon, SaveIcon } from 'lucide-react'
 import { format } from 'date-fns'
 import { Calendar } from '@/components/ui/calendar'
 import { cn } from '@/lib/utils'
 import Loader from '@/components/loader'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 
-function FormFields({ form , onSubmit} : { form : UseFormReturn<FormDataEditConcurso>, onSubmit : (data : FormDataEditConcurso) => void}) {
-
+function FormFields({
+  form,
+  onSubmit,
+}: {
+  form: UseFormReturn<FormDataEditConcurso>
+  onSubmit: (data: FormDataEditConcurso) => void
+}) {
   return (
-    <Form 
-    {...form}
-
-    >
-      <form onSubmit={form.handleSubmit(onSubmit)} encType="multipart/form-data">
+    <Form {...form}>
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        encType='multipart/form-data'
+      >
         <FormField
           control={form.control}
           name='titulo'
@@ -55,12 +77,11 @@ function FormFields({ form , onSubmit} : { form : UseFormReturn<FormDataEditConc
                 Empresa
               </FormLabel>
               <Input
-                  placeholder='....'
-                  type='text'
-                  {...field}
-                  disabled={form.formState.isLoading}
-
-                />
+                placeholder='....'
+                type='text'
+                {...field}
+                disabled={form.formState.isLoading}
+              />
               <FormMessage />
             </FormItem>
           )}
@@ -78,7 +99,8 @@ function FormFields({ form , onSubmit} : { form : UseFormReturn<FormDataEditConc
                   Tipo De Concurso
                 </FormLabel>
                 <Select
-                  onValueChange={field.onChange} defaultValue={field.value}
+                  onValueChange={field.onChange}
+                  defaultValue={field.value}
                   disabled={form.formState.isLoading}
                 >
                   <FormControl>
@@ -91,7 +113,7 @@ function FormFields({ form , onSubmit} : { form : UseFormReturn<FormDataEditConc
                     <SelectItem value='Privado'>Privado</SelectItem>
                   </SelectContent>
                 </Select>
-                <FormMessage/>
+                <FormMessage />
               </FormItem>
             )}
           />
@@ -106,7 +128,7 @@ function FormFields({ form , onSubmit} : { form : UseFormReturn<FormDataEditConc
                   Categoria
                 </FormLabel>
                 <Select
-                  onValueChange={field.onChange} 
+                  onValueChange={field.onChange}
                   defaultValue={field.value}
                   disabled={form.formState.isLoading}
                 >
@@ -116,7 +138,11 @@ function FormFields({ form , onSubmit} : { form : UseFormReturn<FormDataEditConc
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    {getCategorias(100, 'concurso').map(val=> <SelectItem key={val.name} value={`${val.id}`}>{val.name}</SelectItem>)}
+                    {getCategorias(100, 'concurso').map((val) => (
+                      <SelectItem key={val.name} value={`${val.id}`}>
+                        {val.name}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </FormItem>
@@ -132,7 +158,12 @@ function FormFields({ form , onSubmit} : { form : UseFormReturn<FormDataEditConc
               <FormItem className='my-2 max-w-64 md:w-full'>
                 <FormLabel className=''>Objecto do Concurso:</FormLabel>
                 <FormControl>
-                  <Input placeholder='' type='text' className='' {...field} disabled={form.formState.isLoading}
+                  <Input
+                    placeholder=''
+                    type='text'
+                    className=''
+                    {...field}
+                    disabled={form.formState.isLoading}
                   />
                 </FormControl>
                 <FormMessage />
@@ -147,13 +178,11 @@ function FormFields({ form , onSubmit} : { form : UseFormReturn<FormDataEditConc
               <FormItem className='my-2 max-w-64 md:w-full'>
                 <FormControl>
                   <div className='flex items-start gap-2'>
-                    
                     <FormControl>
                       <Checkbox
                         checked={field.value}
                         onCheckedChange={field.onChange}
                         disabled={form.formState.isLoading}
-
                       />
                     </FormControl>
                     <div className='grid grow gap-2'>
@@ -179,17 +208,17 @@ function FormFields({ form , onSubmit} : { form : UseFormReturn<FormDataEditConc
           <FormField
             control={form.control}
             name='conteudo'
-            render={({field})=>(
+            render={({ field }) => (
               <FormItem>
                 <FormControl>
-                  <TextEditor 
+                  <TextEditor
                     onChange={field.onChange}
                     onBlur={field.onBlur}
                     ref={field.ref}
                     value={field.value}
                   />
                 </FormControl>
-                <FormMessage/>
+                <FormMessage />
               </FormItem>
             )}
           />
@@ -210,104 +239,104 @@ function FormFields({ form , onSubmit} : { form : UseFormReturn<FormDataEditConc
                   placeholder='Indica os concorrentes elegíveis'
                   disabled={form.formState.isLoading}
                   {...field}
-                  />
+                />
               </FormControl>
 
               <FormMessage />
             </FormItem>
           )}
-          />
+        />
 
         <Separator />
 
-        <div className='my-8 flex items-center justify-evenly flex-wrap'>
+        <div className='my-8 flex flex-wrap items-center justify-evenly'>
+          <FormField
+            control={form.control}
+            name='dataPublicacao'
+            render={({ field }) => (
+              <FormItem className='flex flex-col'>
+                <FormLabel>Data de Publicação</FormLabel>
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <FormControl>
+                      <Button
+                        variant={'outline'}
+                        className={cn(
+                          'w-[240px] pl-3 text-left font-normal',
+                          !field.value && 'text-muted-foreground'
+                        )}
+                      >
+                        {field.value ? (
+                          format(field.value, 'PPP')
+                        ) : (
+                          <span>Pick a date</span>
+                        )}
+                        <CalendarIcon className='ml-auto h-4 w-4 opacity-50' />
+                      </Button>
+                    </FormControl>
+                  </PopoverTrigger>
+                  <PopoverContent className='w-auto p-0' align='start'>
+                    <Calendar
+                      mode='single'
+                      selected={
+                        typeof field.value === 'string'
+                          ? new Date(field.value)
+                          : field.value
+                      }
+                      onSelect={field.onChange}
+                      disabled={(date) => date < new Date('2023-01-01')}
+                      initialFocus
+                    />
+                  </PopoverContent>
+                </Popover>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
 
-        <FormField
-          control={form.control}
-          name='dataPublicacao'
-          render={({ field }) => (
-            <FormItem className="flex flex-col">
-              <FormLabel>Data de Publicação</FormLabel>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <FormControl>
-                    <Button
-                      variant={"outline"}
-                      className={cn(
-                        "w-[240px] pl-3 text-left font-normal",
-                        !field.value && "text-muted-foreground"
-                      )}
-                    >
-                      {field.value ? (
-                        format(field.value, "PPP")
-                      ) : (
-                        <span>Pick a date</span>
-                      )}
-                      <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                    </Button>
-                  </FormControl>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0" align="start">
-                  <Calendar
-                  mode="single"
-                  selected={typeof field.value === 'string' ? new Date(field.value) : field.value}
-                  onSelect={field.onChange}
-                  disabled={(date) =>
-                    date < new Date("2023-01-01")
-                  }
-                  initialFocus
-                  />
-                </PopoverContent>
-              </Popover>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-
-
-        <FormField
-          control={form.control}
-          name='dataTermino'
-          render={({ field }) => (
-            <FormItem className="flex flex-col">
-              <FormLabel>Data de Término</FormLabel>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <FormControl>
-                    <Button
-                      variant={"outline"}
-                      className={cn(
-                        "w-[240px] pl-3 text-left font-normal",
-                        !field.value && "text-muted-foreground"
-                      )}
-                    >
-                      {field.value ? (
-                        format(field.value, "PPP")
-                      ) : (
-                        <span>Pick a date</span>
-                      )}
-                      <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                    </Button>
-                  </FormControl>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0" align="start">
-                  <Calendar
-                  mode="single"
-                  selected={typeof field.value === 'string' ? new Date(field.value) : field.value}
-                  onSelect={field.onChange}
-                  disabled={(date) =>
-                   date < new Date("2023-01-01")
-                  }
-                  initialFocus
-                  />
-                </PopoverContent>
-              </Popover>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
+          <FormField
+            control={form.control}
+            name='dataTermino'
+            render={({ field }) => (
+              <FormItem className='flex flex-col'>
+                <FormLabel>Data de Término</FormLabel>
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <FormControl>
+                      <Button
+                        variant={'outline'}
+                        className={cn(
+                          'w-[240px] pl-3 text-left font-normal',
+                          !field.value && 'text-muted-foreground'
+                        )}
+                      >
+                        {field.value ? (
+                          format(field.value, 'PPP')
+                        ) : (
+                          <span>Pick a date</span>
+                        )}
+                        <CalendarIcon className='ml-auto h-4 w-4 opacity-50' />
+                      </Button>
+                    </FormControl>
+                  </PopoverTrigger>
+                  <PopoverContent className='w-auto p-0' align='start'>
+                    <Calendar
+                      mode='single'
+                      selected={
+                        typeof field.value === 'string'
+                          ? new Date(field.value)
+                          : field.value
+                      }
+                      onSelect={field.onChange}
+                      disabled={(date) => date < new Date('2023-01-01')}
+                      initialFocus
+                    />
+                  </PopoverContent>
+                </Popover>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
         </div>
 
         <Separator />
@@ -374,14 +403,14 @@ function FormFields({ form , onSubmit} : { form : UseFormReturn<FormDataEditConc
                     <select
                       className='peer inline-flex h-full appearance-none items-center rounded-none rounded-e-lg border border-input bg-background pe-8 ps-3 text-sm text-muted-foreground transition-shadow hover:bg-accent hover:text-accent-foreground focus:z-10 focus-visible:border-ring focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/20 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50'
                       aria-label='Moeda de Garantia'
-                      onChange={(e)=>{
-                        form.setValue("moedaGarantia", e.target.value)
+                      onChange={(e) => {
+                        form.setValue('moedaGarantia', e.target.value)
                       }}
                       disabled={form.formState.isLoading}
                     >
-                      <option value="mzn">MZN</option>
-                      <option value="usd">USD</option>
-                      <option value="mt">MT</option>
+                      <option value='mzn'>MZN</option>
+                      <option value='usd'>USD</option>
+                      <option value='mt'>MT</option>
                     </select>
                     <span className='pointer-events-none absolute inset-y-0 end-0 z-10 flex h-full w-9 items-center justify-center text-muted-foreground/80 peer-disabled:opacity-50'>
                       <ChevronDown
@@ -408,47 +437,48 @@ function FormFields({ form , onSubmit} : { form : UseFormReturn<FormDataEditConc
                 Valor do Caderno de Encargos:
               </FormLabel>
               <FormControl>
-                <Input placeholder='' type='number' className='' {...field}  disabled={form.formState.isLoading}
+                <Input
+                  placeholder=''
+                  type='number'
+                  className=''
+                  {...field}
+                  disabled={form.formState.isLoading}
                 />
               </FormControl>
               <FormMessage />
             </FormItem>
           )}
-        /> 
+        />
 
         <FormField
           control={form.control}
-          name="estado"
+          name='estado'
           render={({ field }) => (
-            <FormItem className="space-y-3">
+            <FormItem className='space-y-3'>
               <FormLabel>Estado do concurso</FormLabel>
               <FormControl>
                 <RadioGroup
                   onValueChange={field.onChange}
                   defaultValue={field.value}
-                  className="flex flex-col space-y-1"
+                  className='flex flex-col space-y-1'
                 >
-                  <FormItem className="flex items-center space-x-3 space-y-0">
+                  <FormItem className='flex items-center space-x-3 space-y-0'>
                     <FormControl>
-                      <RadioGroupItem value="adjudicado" />
+                      <RadioGroupItem value='adjudicado' />
                     </FormControl>
-                    <FormLabel className="font-normal">
-                      Adjudicado
-                    </FormLabel>
+                    <FormLabel className='font-normal'>Adjudicado</FormLabel>
                   </FormItem>
-                  <FormItem className="flex items-center space-x-3 space-y-0">
+                  <FormItem className='flex items-center space-x-3 space-y-0'>
                     <FormControl>
-                      <RadioGroupItem value="cancelado" />
+                      <RadioGroupItem value='cancelado' />
                     </FormControl>
-                    <FormLabel className="font-normal">
-                      Cancelado
-                    </FormLabel>
+                    <FormLabel className='font-normal'>Cancelado</FormLabel>
                   </FormItem>
-                  <FormItem className="flex items-center space-x-3 space-y-0">
+                  <FormItem className='flex items-center space-x-3 space-y-0'>
                     <FormControl>
-                      <RadioGroupItem value="existente" />
+                      <RadioGroupItem value='existente' />
                     </FormControl>
-                    <FormLabel className="font-normal">Existente</FormLabel>
+                    <FormLabel className='font-normal'>Existente</FormLabel>
                   </FormItem>
                 </RadioGroup>
               </FormControl>
@@ -458,55 +488,59 @@ function FormFields({ form , onSubmit} : { form : UseFormReturn<FormDataEditConc
         />
 
         <FormField
-            control={form.control}
-            name='novo'
-            render={({ field }) => (
-              <FormItem className='my-4 w-full bg-slate-800 p-8 rounded-lg'>
-                <FormControl>
-                  <div className='flex items-start gap-2'>
-                    
-                    <FormControl>
-                      <Checkbox
-                        id='checkbox-10'
-                        checked={field.value}
-                        onCheckedChange={(e)=>{
-                          console.log(e)
-                          field.onChange(e)
-                        }}
-                        disabled={form.formState.isLoading}
-
-                      />
-                    </FormControl>
-                    <div className='grid grow gap-2'>
-                      <FormLabel htmlFor='checkbox-10'>Declarar como Novo </FormLabel>
-                      <p
-                        id='checkbox-08-description'
-                        className='text-xs text-muted-foreground'
-                      >
-                        Quando declarado como novo, vai aparecer no topo de todas as pesquisas
-                      </p>
-                    </div>
+          control={form.control}
+          name='novo'
+          render={({ field }) => (
+            <FormItem className='my-4 w-full rounded-lg bg-slate-800 p-8'>
+              <FormControl>
+                <div className='flex items-start gap-2'>
+                  <FormControl>
+                    <Checkbox
+                      id='checkbox-10'
+                      checked={field.value}
+                      onCheckedChange={(e) => {
+                        console.log(e)
+                        field.onChange(e)
+                      }}
+                      disabled={form.formState.isLoading}
+                    />
+                  </FormControl>
+                  <div className='grid grow gap-2'>
+                    <FormLabel htmlFor='checkbox-10'>
+                      Declarar como Novo{' '}
+                    </FormLabel>
+                    <p
+                      id='checkbox-08-description'
+                      className='text-xs text-muted-foreground'
+                    >
+                      Quando declarado como novo, vai aparecer no topo de todas
+                      as pesquisas
+                    </p>
                   </div>
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
+                </div>
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
         />
 
-        <div className='my-8 flex items-end gap-4 flex-col'>
+        <div className='my-8 flex flex-col items-end gap-4'>
           <Button type='submit' size='lg' className='flex items-center gap-4'>
-            {form.formState.isLoading ? <Loader/> : <>
-              <SaveIcon />
-              Salvar Concurso
-            </>}
+            {form.formState.isLoading ? (
+              <Loader />
+            ) : (
+              <>
+                <SaveIcon />
+                Salvar Concurso
+              </>
+            )}
           </Button>
-                        
+
           {form.formState.errors.root && (
-            <div className="text-red-700 w-full text-center py-1 font-bold flex items-center justify-center gap-2">
-              {form.formState.errors.root?.message} <InfoIcon/>
+            <div className='flex w-full items-center justify-center gap-2 py-1 text-center font-bold text-red-700'>
+              {form.formState.errors.root?.message} <InfoIcon />
             </div>
           )}
-
         </div>
       </form>
     </Form>

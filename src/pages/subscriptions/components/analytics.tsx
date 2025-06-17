@@ -25,34 +25,39 @@ export default function SubscriptionAnalytics() {
   const [data, setData] = useState<SubscriptionData | null>(null)
   const [error, setError] = useState<string | null>(null)
 
-  const formatter = new Intl.NumberFormat('en-US', { 
-    style: 'currency', 
-    currency: 'MZN'   
-  });
+  const formatter = new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'MZN',
+  })
 
   useEffect(() => {
     async function loadData() {
       setError(null)
       try {
         const analyticsData = await fetchAnalyticsData()
-        analyticsData.subscriptionTrends = Object.values(analyticsData.subscriptionTrends); 
+        analyticsData.subscriptionTrends = Object.values(
+          analyticsData.subscriptionTrends
+        )
         setData(analyticsData)
-      } catch (err : unknown) {
+      } catch (err: unknown) {
         console.log(err)
-        if(err instanceof AxiosError)
-          setError(err.response?.data.message)
+        if (err instanceof AxiosError) setError(err.response?.data.message)
         else
-          setError("Um erro ocorreu ao buscar os dados. Tente refrescar a página");
+          setError(
+            'Um erro ocorreu ao buscar os dados. Tente refrescar a página'
+          )
       }
     }
     loadData()
   }, [])
 
-
-  if (!data) return <div>
-    <Loader/>
-    Buscando Dados...
-  </div>
+  if (!data)
+    return (
+      <div>
+        <Loader />
+        Buscando Dados...
+      </div>
+    )
 
   return (
     <div className='space-y-6 p-6'>
@@ -163,7 +168,7 @@ export default function SubscriptionAnalytics() {
             <CardHeader className='p-4'>
               <CardTitle>Tendências</CardTitle>
             </CardHeader>
-            <CardContent className='w-fit h-fit'>
+            <CardContent className='h-fit w-fit'>
               <ChartContainer
                 config={{
                   free: {
@@ -197,7 +202,7 @@ export default function SubscriptionAnalytics() {
                   <LineChart data={data.subscriptionTrends}>
                     <CartesianGrid strokeDasharray='3 3' />
                     <XAxis dataKey='date' />
-                    <YAxis/>
+                    <YAxis />
                     <ChartTooltip content={<ChartTooltipContent />} />
                     <Legend />
                     <Line
@@ -224,13 +229,13 @@ export default function SubscriptionAnalytics() {
                       stroke='var(--color-semester)'
                       name='Semestral'
                     />
-                  <Line
+                    <Line
                       type='monotone'
                       dataKey='year'
                       stroke='var(--color-year)'
                       name='Anual'
                     />
-                  <Line
+                    <Line
                       type='monotone'
                       dataKey='expired'
                       stroke='var(--color-expired)'

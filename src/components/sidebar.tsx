@@ -47,20 +47,33 @@ export default function Sidebar({
           className='z-50 flex justify-between px-4 py-3 shadow-sm md:px-4'
         >
           <div className={`flex items-center ${!isCollapsed ? 'gap-2' : ''}`}>
-            
-        <svg  
-          xmlns="http://www.w3.org/2000/svg" 
-          className={`transition-all ${isCollapsed ? 'h-6 w-6' : 'h-8 w-8'}`}
-          viewBox="0 0 206.56 412.98"
-          >
-
-          <rect x="30.8" y="30.74" width="145" height="145" transform="translate(-42.74 103.28) rotate(-45)" className='fill-white stroke-black stroke-1' />
-          <rect x="30.82" y="237.24" width="145" height="145" transform="translate(-188.76 163.78) rotate(-45)" className='fill-white stroke-black stroke-1' />
-          <polygon points=".5 103.44 .8 103.24 104.4 206.94 .8 310.54 .5 103.44"  className='fill-white stroke-black stroke-1' />
-          <span className='sr-only'>MozConnections</span>
-
-
-        </svg>
+            <svg
+              xmlns='http://www.w3.org/2000/svg'
+              className={`transition-all ${isCollapsed ? 'h-6 w-6' : 'h-8 w-8'}`}
+              viewBox='0 0 206.56 412.98'
+            >
+              <rect
+                x='30.8'
+                y='30.74'
+                width='145'
+                height='145'
+                transform='translate(-42.74 103.28) rotate(-45)'
+                className='fill-white stroke-black stroke-1'
+              />
+              <rect
+                x='30.82'
+                y='237.24'
+                width='145'
+                height='145'
+                transform='translate(-188.76 163.78) rotate(-45)'
+                className='fill-white stroke-black stroke-1'
+              />
+              <polygon
+                points='.5 103.44 .8 103.24 104.4 206.94 .8 310.54 .5 103.44'
+                className='fill-white stroke-black stroke-1'
+              />
+              <span className='sr-only'>MozConnections</span>
+            </svg>
 
             <div
               className={`flex flex-col justify-end truncate ${isCollapsed ? 'invisible w-0' : 'visible w-auto'}`}
@@ -101,7 +114,7 @@ export default function Sidebar({
           className='absolute -right-5 top-1/2 z-50 hidden rounded-full md:inline-flex'
         >
           <ChevronsLeft
-            stroke="1.5"
+            stroke='1.5'
             className={`h-5 w-5 ${isCollapsed ? 'rotate-180' : ''}`}
           />
         </Button>

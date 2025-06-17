@@ -3,7 +3,7 @@ import {
   User,
   CreditCard,
   ReplyAll,
-  LayoutDashboard
+  LayoutDashboard,
 } from 'lucide-react'
 
 export interface NavLink {
@@ -25,10 +25,10 @@ export const sidelinks: SideLink[] = [
     icon: <LayoutDashboard size={18} />,
   },
   {
-    title: "Concursos",
-    href: "/concurso",
-    icon: <FileBoxIcon size={18}/>
-  },  
+    title: 'Concursos',
+    href: '/concurso',
+    icon: <FileBoxIcon size={18} />,
+  },
   // {
   //   title: 'Tasks',
   //   label: '3',

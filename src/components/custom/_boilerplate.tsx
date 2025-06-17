@@ -27,7 +27,6 @@ import {
   InsertTable,
   CreateLink,
   InsertImage,
-
 } from '@mdxeditor/editor'
 import '@mdxeditor/editor/style.css'
 import dataCode from '@/assets/dataCode.ts?raw'
@@ -54,7 +53,7 @@ export const virtuosoSampleSandpackConfig: SandpackConfig = {
       sandpackTheme: 'light',
       snippetFileName: '/App.js',
       snippetLanguage: 'jsx',
-      initialSnippetContent: defaultSnippetContent
+      initialSnippetContent: defaultSnippetContent,
     },
     {
       label: 'React',
@@ -64,7 +63,7 @@ export const virtuosoSampleSandpackConfig: SandpackConfig = {
       sandpackTheme: 'light',
       snippetFileName: '/App.js',
       snippetLanguage: 'jsx',
-      initialSnippetContent: defaultSnippetContent
+      initialSnippetContent: defaultSnippetContent,
     },
     {
       label: 'Virtuoso',
@@ -76,19 +75,22 @@ export const virtuosoSampleSandpackConfig: SandpackConfig = {
       initialSnippetContent: defaultSnippetContent,
       dependencies: {
         'react-virtuoso': 'latest',
-        '@ngneat/falso': 'latest'
+        '@ngneat/falso': 'latest',
       },
       files: {
-        '/data.ts': dataCode
-      }
-    }
-  ]
+        '/data.ts': dataCode,
+      },
+    },
+  ],
 }
 
 export async function expressImageUploadHandler(image: File) {
   const formData = new FormData()
   formData.append('image', image)
-  const response = await fetch('/uploads/new', { method: 'POST', body: formData })
+  const response = await fetch('/uploads/new', {
+    method: 'POST',
+    body: formData,
+  })
   const json = (await response.json()) as { url: string }
   return json.url
 }
@@ -98,70 +100,95 @@ interface YoutubeDirectiveNode extends LeafDirective {
   attributes: { id: string }
 }
 
-export const YoutubeDirectiveDescriptor: DirectiveDescriptor<YoutubeDirectiveNode> = {
-  name: 'youtube',
-  type: 'leafDirective',
-  testNode(node) {
-    return node.name === 'youtube'
-  },
-  attributes: ['id'],
-  hasChildren: false,
-  Editor: ({ mdastNode, lexicalNode, parentEditor }) => {
-    return (
-      <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start' }}>
-        <button
-          onClick={() => {
-            parentEditor.update(() => {
-              lexicalNode.selectNext()
-              lexicalNode.remove()
-            })
+export const YoutubeDirectiveDescriptor: DirectiveDescriptor<YoutubeDirectiveNode> =
+  {
+    name: 'youtube',
+    type: 'leafDirective',
+    testNode(node) {
+      return node.name === 'youtube'
+    },
+    attributes: ['id'],
+    hasChildren: false,
+    Editor: ({ mdastNode, lexicalNode, parentEditor }) => {
+      return (
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'row',
+            alignItems: 'flex-start',
           }}
         >
-          delete
-        </button>
-        <iframe
-          width="560"
-          height="315"
-          src={`https://www.youtube.com/embed/${mdastNode.attributes.id}`}
-          title="YouTube video player"
-          frameBorder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        ></iframe>
-      </div>
-    )
+          <button
+            onClick={() => {
+              parentEditor.update(() => {
+                lexicalNode.selectNext()
+                lexicalNode.remove()
+              })
+            }}
+          >
+            delete
+          </button>
+          <iframe
+            width='560'
+            height='315'
+            src={`https://www.youtube.com/embed/${mdastNode.attributes.id}`}
+            title='YouTube video player'
+            frameBorder='0'
+            allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
+          ></iframe>
+        </div>
+      )
+    },
   }
-}
 
 export const ALL_PLUGINS = [
-  toolbarPlugin({ toolbarContents: () => (
-  <>
-      <UndoRedo/>
-      <BlockTypeSelect/>
-      <BoldItalicUnderlineToggles/>
-      <InsertThematicBreak/>
-      <ListsToggle/>
-      <InsertTable/>
-      <CreateLink/>
-      <InsertImage/>
-
-  </>
-  ) }),
+  toolbarPlugin({
+    toolbarContents: () => (
+      <>
+        <UndoRedo />
+        <BlockTypeSelect />
+        <BoldItalicUnderlineToggles />
+        <InsertThematicBreak />
+        <ListsToggle />
+        <InsertTable />
+        <CreateLink />
+        <InsertImage />
+      </>
+    ),
+  }),
   listsPlugin(),
   quotePlugin(),
   headingsPlugin({ allowedHeadingLevels: [1, 2, 3, 4] }),
   linkPlugin(),
   linkDialogPlugin(),
   imagePlugin({
-    imageAutocompleteSuggestions: ['https://via.placeholder.com/150', 'https://via.placeholder.com/150'],
-    imageUploadHandler: async () => Promise.resolve('https://picsum.photos/200/300')
+    imageAutocompleteSuggestions: [
+      'https://via.placeholder.com/150',
+      'https://via.placeholder.com/150',
+    ],
+    imageUploadHandler: async () =>
+      Promise.resolve('https://picsum.photos/200/300'),
   }),
   tablePlugin(),
   thematicBreakPlugin(),
   frontmatterPlugin(),
   codeBlockPlugin({ defaultCodeBlockLanguage: '' }),
   sandpackPlugin({ sandpackConfig: virtuosoSampleSandpackConfig }),
-  codeMirrorPlugin({ codeBlockLanguages: { js: 'JavaScript', css: 'CSS', txt: 'Plain Text', tsx: 'TypeScript', '': 'Unspecified' } }),
-  directivesPlugin({ directiveDescriptors: [YoutubeDirectiveDescriptor, AdmonitionDirectiveDescriptor] }),
+  codeMirrorPlugin({
+    codeBlockLanguages: {
+      js: 'JavaScript',
+      css: 'CSS',
+      txt: 'Plain Text',
+      tsx: 'TypeScript',
+      '': 'Unspecified',
+    },
+  }),
+  directivesPlugin({
+    directiveDescriptors: [
+      YoutubeDirectiveDescriptor,
+      AdmonitionDirectiveDescriptor,
+    ],
+  }),
   diffSourcePlugin({ viewMode: 'rich-text', diffMarkdown: 'boo' }),
-  markdownShortcutPlugin()
+  markdownShortcutPlugin(),
 ]

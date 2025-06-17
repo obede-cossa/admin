@@ -1,22 +1,20 @@
-import axios from "@/lib/axios";
+import axios from '@/lib/axios'
 
-export default async function createConcurso(fields : FormData){
-    try {          
-        
+export default async function createConcurso(fields: FormData) {
+  try {
+    fields.append('isAdjudicado', '0')
+    fields.append('isCanceled', '0')
+    fields.append('categoria_id', `${fields.get('categoria')}`)
+    fields.delete('categoria')
+    fields.delete('img')
 
-        fields.append('isAdjudicado', "0")
-        fields.append('isCanceled', "0")
-        fields.append('categoria_id', `${fields.get('categoria')}`);
-        fields.delete('categoria')
-        fields.delete('img')
+    const response = await axios.post('/api/concursos/create', fields)
 
-        const response = await axios.post('/api/concursos/create', fields)
-
-        if(response.status === 201){
-            console.log("created")
-        }
-    } catch (error : any) {
-        console.log(error)
-        throw new Error(error)
+    if (response.status === 201) {
+      console.log('created')
     }
+  } catch (error: any) {
+    console.log(error)
+    throw new Error(error)
+  }
 }

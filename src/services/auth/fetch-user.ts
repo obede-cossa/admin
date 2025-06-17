@@ -1,33 +1,30 @@
-import { UserProps, useUserStore } from "@/store/zustand";
-import axios from "@/lib/axios";
+import { UserProps, useUserStore } from '@/store/zustand'
+import axios from '@/lib/axios'
 
-export default async function fetchUser() : Promise<void>{
-    const { setState } = useUserStore;
-    try {
+export default async function fetchUser(): Promise<void> {
+  const { setState } = useUserStore
+  try {
+    const res = await axios.get('/api/user', {
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    })
 
-        const res = await axios.get('/api/user', {
-          headers: {
-            'Content-Type': 'application/json',
-          }
-        });
+    // console.log(res)
+    const { user }: { user: UserProps } = res.data
 
-        // console.log(res)
-        const {user } : { user: UserProps } = res.data
-        
-        if (user.tipo === 'admin') {
-          setState({user}); // Dados do usuário
-          // console.log(user)
-        }else{
-          setState({user: null})
-          throw new Error("Not Allowed")
-        }
-      } catch (error : any) {
+    if (user.tipo === 'admin') {
+      setState({ user }) // Dados do usuário
+      // console.log(user)
+    } else {
+      setState({ user: null })
+      throw new Error('Not Allowed')
+    }
+  } catch (error: any) {
+    console.error('Error fetching user data:', error)
 
-        console.error('Error fetching user data:', error);
-        
-        setState({ user: null });
-        
-        throw new Error(error.message)
-      }
+    setState({ user: null })
 
+    throw new Error(error.message)
+  }
 }

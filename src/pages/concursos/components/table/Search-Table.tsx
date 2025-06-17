@@ -55,7 +55,7 @@ export function SearchTable() {
     useState<ErrorProps>({ hasError: false, message: '' })
 
   const search = (value: string, filter: string) => {
-    setError({hasError: false, message: ''})
+    setError({ hasError: false, message: '' })
     debouncedSearch(value, filter)
   }
 
@@ -82,8 +82,7 @@ export function SearchTable() {
         console.error('Search error:', error)
         // Optionally handle error (clear data, show error message, etc.)
         setData([])
-      }
-      finally{
+      } finally {
         setLoading(false)
       }
     }, 500), // 500ms delay
@@ -203,13 +202,13 @@ export function SearchTable() {
                 ))}
               </TableHeader>
               <TableBody>
-                {loading && 
-                <TableRow>
-                  <TableCell colSpan={100} className='pl-6'>
-                      <LoaderIcon className='animate-spin'/>
-                  </TableCell>
-                </TableRow>
-                }
+                {loading && (
+                  <TableRow>
+                    <TableCell colSpan={100} className='pl-6'>
+                      <LoaderIcon className='animate-spin' />
+                    </TableCell>
+                  </TableRow>
+                )}
                 {!loading && table.getRowModel().rows?.length ? (
                   table.getRowModel().rows.map((row) => (
                     <TableRow

@@ -1,13 +1,11 @@
-import axios from "@/lib/axios";
+import axios from '@/lib/axios'
 
-export default async function createCancelamento(fields : FormData){
-    try {          
-        
-        const response = await axios.post('/api/cancelamentos/create', fields)
-        console.log(response)
-        
-    } catch (error : any) {
-        console.log(error)
-        throw error
-    }
+export default async function createCancelamento(fields: FormData) {
+  try {
+    const response = await axios.post('/api/cancelamentos/create', fields)
+    console.log(response)
+  } catch (error: any) {
+    console.log(error)
+    throw error
+  }
 }

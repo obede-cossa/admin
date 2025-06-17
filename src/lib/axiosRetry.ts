@@ -1,10 +1,10 @@
-import axiosRetry from 'axios-retry';
-import axios from "./axios";
+import axiosRetry from 'axios-retry'
+import axios from './axios'
 
 interface Options {
-  retries?: number;
-  retryDelay?: (retryCount: number) => number;
-  retryCondition?: (error: any) => boolean;
+  retries?: number
+  retryDelay?: (retryCount: number) => number
+  retryCondition?: (error: any) => boolean
 }
 
 function axiosRetryRequest(options: Options = {}) {
@@ -13,15 +13,17 @@ function axiosRetryRequest(options: Options = {}) {
     retryDelay = (retryCount) => retryCount * 1000,
     retryCondition = (error) => {
       // Retry only on network errors or 5xx errors
-      return axiosRetry.isNetworkError(error) || axiosRetry.isRetryableError(error);
-    }
-  } = options;
+      return (
+        axiosRetry.isNetworkError(error) || axiosRetry.isRetryableError(error)
+      )
+    },
+  } = options
 
   axiosRetry(axios, {
     retries,
     retryDelay,
-    retryCondition
-  });
+    retryCondition,
+  })
 }
 
-export default axiosRetryRequest;
+export default axiosRetryRequest

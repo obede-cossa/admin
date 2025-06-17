@@ -24,7 +24,9 @@ export function SubscriptionTableToolbar<TData>({
       <div className='flex flex-1 flex-col-reverse items-start gap-y-2 sm:flex-row sm:items-center sm:space-x-2'>
         <Input
           placeholder='Filtrar por email'
-          value={(table.getColumn('user_email')?.getFilterValue() as string) ?? ''}
+          value={
+            (table.getColumn('user_email')?.getFilterValue() as string) ?? ''
+          }
           onChange={(event) =>
             table.getColumn('user_email')?.setFilterValue(event.target.value)
           }

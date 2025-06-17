@@ -11,23 +11,24 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { useUserStore } from '@/store/zustand'
-import logout from '@/services/auth/logout';
-import { toast } from './ui/use-toast';
+import logout from '@/services/auth/logout'
+import { toast } from './ui/use-toast'
 
 export function UserNav() {
-  const { user } = useUserStore();
+  const { user } = useUserStore()
 
-  async function handleLogout(){
-    if(user)
+  async function handleLogout() {
+    if (user)
       try {
-        await logout({email: user?.email});
-        window.location.href = import.meta.env.VITE_HUB_PATH;
+        await logout({ email: user?.email })
+        window.location.href = import.meta.env.VITE_HUB_PATH
       } catch (error) {
         toast({
-          title: "Error",
-          description: "Um erro ocorreu ao fazer o logout. Por favor, tente novamente",
-          variant: "destructive"
-        });
+          title: 'Error',
+          description:
+            'Um erro ocorreu ao fazer o logout. Por favor, tente novamente',
+          variant: 'destructive',
+        })
       }
   }
 
@@ -38,7 +39,7 @@ export function UserNav() {
           <Avatar className='h-8 w-8'>
             <AvatarImage src='/avatars/01.png' alt='@shadcn' />
             <AvatarFallback>
-              {user?.name.split(' ').map(a=>a[0])}
+              {user?.name.split(' ').map((a) => a[0])}
             </AvatarFallback>
           </Avatar>
         </Button>
@@ -69,11 +70,7 @@ export function UserNav() {
           <DropdownMenuItem>New Team</DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <Button 
-        asChild 
-        variant="ghost"
-        onClick={handleLogout}
-        >
+        <Button asChild variant='ghost' onClick={handleLogout}>
           <DropdownMenuItem>
             Log out
             <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>

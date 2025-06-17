@@ -60,15 +60,15 @@ export const columns: ColumnDef<ConcursoSchema>[] = [
             </TooltipTrigger>
             <TooltipContent className='flex items-center gap-2'>
               <div>
-                <Badge variant="secondary">A</Badge>
+                <Badge variant='secondary'>A</Badge>
                 {' - '}Adjudicado
               </div>
               <div>
-                <Badge variant="secondary">C</Badge>
+                <Badge variant='secondary'>C</Badge>
                 {' - '}Cancelado
               </div>
               <div>
-                <Badge variant="secondary">P</Badge>
+                <Badge variant='secondary'>P</Badge>
                 {' - '}Publicado
               </div>
             </TooltipContent>
@@ -84,7 +84,11 @@ export const columns: ColumnDef<ConcursoSchema>[] = [
               <Badge variant='outline'>{row.getValue('estado')}</Badge>
             </TooltipTrigger>
             <TooltipContent>
-              {row.getValue('estado') === 'A' ? 'Adjudicado' : row.getValue('estado') === 'C' ? 'Cancelado' : 'Publicado'}
+              {row.getValue('estado') === 'A'
+                ? 'Adjudicado'
+                : row.getValue('estado') === 'C'
+                  ? 'Cancelado'
+                  : 'Publicado'}
             </TooltipContent>
           </Tooltip>
         </TooltipProvider>

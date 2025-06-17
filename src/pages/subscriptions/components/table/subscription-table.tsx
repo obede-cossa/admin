@@ -36,7 +36,7 @@ function SubscriptionTable<TData, TValue>({
   columns,
   data,
   pageDetails,
-  setPageDetails
+  setPageDetails,
 }: SubscriptionTableProps<TData, TValue>) {
   const [rowSelection, setRowSelection] = React.useState({})
   const [columnVisibility, setColumnVisibility] =
@@ -45,7 +45,6 @@ function SubscriptionTable<TData, TValue>({
     []
   )
   const [sorting, setSorting] = React.useState<SortingState>([])
-
 
   const table = useReactTable({
     data,
@@ -128,7 +127,11 @@ function SubscriptionTable<TData, TValue>({
             </TableBody>
           </Table>
         </div>
-      <DataTablePagination table={table} pageDetails={pageDetails} setPageDetails={setPageDetails}/>
+        <DataTablePagination
+          table={table}
+          pageDetails={pageDetails}
+          setPageDetails={setPageDetails}
+        />
       </div>
     </>
   )

@@ -54,23 +54,36 @@ const router = createBrowserRouter([
       },
       {
         path: 'concurso',
-        lazy: async () => ({ Component: (await import('@/pages/concursos')).default})
+        lazy: async () => ({
+          Component: (await import('@/pages/concursos')).default,
+        }),
       },
       {
         path: 'concurso/:id',
-        lazy: async () => ({ Component: (await import('@/pages/concursos/[id]/Index.tsx')).default})
+        lazy: async () => ({
+          Component: (await import('@/pages/concursos/[id]/Index.tsx')).default,
+        }),
       },
       {
         path: 'concurso/edit/:edit',
-        lazy: async () => ({ Component: (await import('@/pages/concursos/[edit]/Index.tsx')).default})
+        lazy: async () => ({
+          Component: (await import('@/pages/concursos/[edit]/Index.tsx'))
+            .default,
+        }),
       },
       {
         path: 'concurso/adjudicar/:id',
-        lazy: async () => ({ Component: (await import('@/pages/concursos/ajudicar/Index.tsx')).default})
+        lazy: async () => ({
+          Component: (await import('@/pages/concursos/ajudicar/Index.tsx'))
+            .default,
+        }),
       },
       {
         path: 'concurso/cancelar/:id',
-        lazy: async () => ({ Component: (await import('@/pages/concursos/cancelar/Index.tsx')).default})
+        lazy: async () => ({
+          Component: (await import('@/pages/concursos/cancelar/Index.tsx'))
+            .default,
+        }),
       },
       {
         path: 'subscriptions',
@@ -81,7 +94,8 @@ const router = createBrowserRouter([
       {
         path: 'subscriptions/:id',
         lazy: async () => ({
-          Component: (await import('@/pages/subscriptions/[id]/Index.tsx')).default,
+          Component: (await import('@/pages/subscriptions/[id]/Index.tsx'))
+            .default,
         }),
       },
       // {

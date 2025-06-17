@@ -12,7 +12,7 @@ function Session({ children }: { children: ReactNode }) {
     } catch (error: any) {
       //(Provavelmente será unauthorized que indica que Não esta autorizado para fazer fetch dos dados do user)
       window.location.href = import.meta.env.VITE_HUB_PATH + '/login'
-      throw error;
+      throw error
     }
   }
 
@@ -22,10 +22,10 @@ function Session({ children }: { children: ReactNode }) {
     setCsrfToken()
       .then(async () => {
         try {
-            await fetchUserData()
-            setRender(true)
+          await fetchUserData()
+          setRender(true)
         } catch (error) {
-            setRender(false)            
+          setRender(false)
         }
       })
       .catch(() => {

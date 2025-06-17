@@ -36,11 +36,11 @@ interface DataTableProps<TData, TValue> {
 }
 
 export function DataTable<TData, TValue>({
-  toolbar : Toolbar,
+  toolbar: Toolbar,
   columns,
   data,
   pageDetails,
-  setPageDetails
+  setPageDetails,
 }: DataTableProps<TData, TValue>) {
   const [rowSelection, setRowSelection] = React.useState({})
   const [columnVisibility, setColumnVisibility] =
@@ -80,7 +80,7 @@ export function DataTable<TData, TValue>({
 
   return (
     <div className='space-y-4'>
-      <Toolbar table={table}/>
+      <Toolbar table={table} />
       {/* <DataTableToolbar table={table} /> */}
       <div className='rounded-md border'>
         <Table>
@@ -132,7 +132,11 @@ export function DataTable<TData, TValue>({
           </TableBody>
         </Table>
       </div>
-      <DataTablePagination table={table} pageDetails={pageDetails} setPageDetails={setPageDetails}/>
+      <DataTablePagination
+        table={table}
+        pageDetails={pageDetails}
+        setPageDetails={setPageDetails}
+      />
     </div>
   )
 }

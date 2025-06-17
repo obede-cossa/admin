@@ -1,10 +1,9 @@
-import axios from "@/lib/axios"
-import type { SubscriptionData } from "@/types/analytics"
+import axios from '@/lib/axios'
+import type { SubscriptionData } from '@/types/analytics'
 
 export async function fetchAnalyticsData(): Promise<SubscriptionData> {
-  
-    const data = await axios.get('/api/subscriptions/stats');
-    return data.data;
+  const data = await axios.get('/api/subscriptions/stats')
+  return data.data
 }
 
 /**

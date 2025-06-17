@@ -6,7 +6,14 @@ import {
   DialogDescription,
   DialogTitle,
 } from '@/components/ui/dialog'
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form'
 import { Textarea } from '@/components/ui/textarea'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Loader2 } from 'lucide-react'
@@ -14,19 +21,28 @@ import React, { createContext, Dispatch, SetStateAction } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 
-
-export const schema = z.object({ 
-  motivo: z.string({message: "Por favor, insira um motivo para a alteração"})
+export const schema = z.object({
+  motivo: z.string({ message: 'Por favor, insira um motivo para a alteração' }),
 })
 
-
 export const AlterValueDialogContext = createContext<{
-  dialogState: { open: boolean; submitFunction: (data: z.infer<typeof schema>) => void };
-  setDialogState: Dispatch<SetStateAction<{ open: boolean; submitFunction: (data: z.infer<typeof schema>) => void }>>;
+  dialogState: {
+    open: boolean
+    submitFunction: (data: z.infer<typeof schema>) => void
+  }
+  setDialogState: Dispatch<
+    SetStateAction<{
+      open: boolean
+      submitFunction: (data: z.infer<typeof schema>) => void
+    }>
+  >
 }>({
-  dialogState: { open: false, submitFunction: (data: z.infer<typeof schema>) => console.log(data) },
+  dialogState: {
+    open: false,
+    submitFunction: (data: z.infer<typeof schema>) => console.log(data),
+  },
   setDialogState: () => {},
-});
+})
 
 interface AlterValueDialogProviderProps {
   children: React.ReactNode
@@ -40,17 +56,23 @@ export const AlterValueDialogProvider: React.FC<
   })
   const [dialogState, setDialogState] = React.useState({
     open: false,
-    submitFunction: (data: z.infer<typeof schema>) => console.warn(data, "Please provide a submit function"),
-  });
+    submitFunction: (data: z.infer<typeof schema>) =>
+      console.warn(data, 'Please provide a submit function'),
+  })
 
   function onSubmit(data: z.infer<typeof schema>) {
     dialogState.submitFunction(data)
-    setDialogState(prev=>({...prev, open: false}))
+    setDialogState((prev) => ({ ...prev, open: false }))
   }
 
   return (
-    <AlterValueDialogContext.Provider value={{dialogState, setDialogState}}>
-      <Dialog open={dialogState.open} onOpenChange={(isOpen) => setDialogState({ ...dialogState, open: isOpen })}>
+    <AlterValueDialogContext.Provider value={{ dialogState, setDialogState }}>
+      <Dialog
+        open={dialogState.open}
+        onOpenChange={(isOpen) =>
+          setDialogState({ ...dialogState, open: isOpen })
+        }
+      >
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Alteracão de valor</DialogTitle>
@@ -79,7 +101,11 @@ export const AlterValueDialogProvider: React.FC<
                 )}
               />
               <Button className='mt-2' type='submit'>
-                {form.formState.isSubmitting ? <Loader2 className='animate-spin'/>: 'Salvar'}
+                {form.formState.isSubmitting ? (
+                  <Loader2 className='animate-spin' />
+                ) : (
+                  'Salvar'
+                )}
               </Button>
             </form>
           </Form>

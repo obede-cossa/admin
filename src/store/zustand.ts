@@ -1,9 +1,9 @@
 // import { Access } from '@/lib/Permissions';
-import {create} from 'zustand';
-import { persist } from 'zustand/middleware';
+import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
 
-export type UserType = "individual" | "empresa" | 'admin'
-export interface UserProps{
+export type UserType = 'individual' | 'empresa' | 'admin'
+export interface UserProps {
   id: string
   name: string
   email: string
@@ -12,7 +12,7 @@ export interface UserProps{
   created_at: Date
   updated_at: Date
   fromLegacy: boolean
-  tipo: UserType;
+  tipo: UserType
   // profile: UserProfile | null;
   // company: EmpresaProfile | null;
   // subscription: UserSubscription | null
@@ -57,28 +57,28 @@ export interface UserSubscription{
 */
 const localStorageWrapper = {
   getItem: (name: string) => {
-    const item = localStorage.getItem(name);
-    return item ? JSON.parse(item) : null;
+    const item = localStorage.getItem(name)
+    return item ? JSON.parse(item) : null
   },
   setItem: (name: string, value: unknown) => {
-    localStorage.setItem(name, JSON.stringify(value));
+    localStorage.setItem(name, JSON.stringify(value))
   },
   removeItem: (name: string) => {
-    localStorage.removeItem(name);
+    localStorage.removeItem(name)
   },
-};
+}
 
 interface UserStore {
-  user: UserProps | null;
-  setUser: (userData: UserProps) => void;
-  clearUser: () => void;
+  user: UserProps | null
+  setUser: (userData: UserProps) => void
+  clearUser: () => void
 }
 // Hook de Zustand para gerenciar o estado do usuário
 export const useUserStore = create<UserStore>()(
   persist(
     (set) => ({
       user: null, // Estado inicial
-      setUser: (userData : UserProps) => set({ user: userData }),
+      setUser: (userData: UserProps) => set({ user: userData }),
       clearUser: () => set({ user: null }),
     }),
     {
@@ -86,7 +86,7 @@ export const useUserStore = create<UserStore>()(
       storage: localStorageWrapper, // Use localStorage para persistir
     }
   )
-);
+)
 
 export interface SubscriptionPlan {
   name: string
@@ -94,9 +94,8 @@ export interface SubscriptionPlan {
   features: string[]
 }
 
-
 export const premiumPlan: SubscriptionPlan = {
-  name: "Premium",
-  price: "500 MT/mês",
-  features: ["Acesso completo", "Notificações", "Recursos Avançados"]
+  name: 'Premium',
+  price: '500 MT/mês',
+  features: ['Acesso completo', 'Notificações', 'Recursos Avançados'],
 }

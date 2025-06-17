@@ -10,15 +10,11 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Link } from 'react-router-dom'
 
-
 interface DataTableRowActionsProps<TData> {
   row: Row<TData>
 }
 
-export function RowActions<TData>({
-  row,
-}: DataTableRowActionsProps<TData>) {
-
+export function RowActions<TData>({ row }: DataTableRowActionsProps<TData>) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -32,7 +28,7 @@ export function RowActions<TData>({
       </DropdownMenuTrigger>
       <DropdownMenuContent align='end' className='w-[160px]'>
         <DropdownMenuItem asChild>
-          <Link to={"/subscriptions/" + row.getValue('user_id')}>
+          <Link to={'/subscriptions/' + row.getValue('user_id')}>
             Ver todos pagamentos
           </Link>
         </DropdownMenuItem>
@@ -40,4 +36,3 @@ export function RowActions<TData>({
     </DropdownMenu>
   )
 }
-

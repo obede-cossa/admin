@@ -212,10 +212,7 @@ function NavLinkIconDropdown({ title, icon, label, sub }: NavLinkProps) {
           {label && (
             <span className='ml-auto text-muted-foreground'>{label}</span>
           )}
-          <ChevronDown
-            size={18}
-            className='-rotate-90 text-muted-foreground'
-          />
+          <ChevronDown size={18} className='-rotate-90 text-muted-foreground' />
         </TooltipContent>
       </Tooltip>
       <DropdownMenuContent side='right' align='start' sideOffset={4}>

@@ -45,7 +45,9 @@ export const columns: ColumnDef<UsersSchema>[] = [
     header: ({ column }) => (
       <DataTableColumnHeader column={column} title='Id' />
     ),
-    cell: ({ row }) => <div className='w-[80px] truncate'>{row.getValue('id')}</div>,
+    cell: ({ row }) => (
+      <div className='w-[80px] truncate'>{row.getValue('id')}</div>
+    ),
     enableSorting: false,
     enableHiding: false,
   },
@@ -57,7 +59,7 @@ export const columns: ColumnDef<UsersSchema>[] = [
       </>
     ),
     cell: ({ row }) => (
-      <div >
+      <div>
         <span className='max-w-32 truncate font-medium sm:max-w-72 md:max-w-[31rem]'>
           {row.getValue('name')}
         </span>
@@ -72,9 +74,7 @@ export const columns: ColumnDef<UsersSchema>[] = [
       <DataTableColumnHeader column={column} title='Email' />
     ),
     cell: ({ row }) => (
-        <div className='flex space-x-2'>
-            {row.getValue('email')}
-        </div>
+      <div className='flex space-x-2'>{row.getValue('email')}</div>
     ),
   },
   {
@@ -97,7 +97,7 @@ export const columns: ColumnDef<UsersSchema>[] = [
     ),
     cell: ({ row }) => (
       <div className='flex space-x-2'>
-        <Badge variant="outline">
+        <Badge variant='outline'>
           {String(row.getValue('tipo')).toUpperCase()}
         </Badge>
       </div>
@@ -110,16 +110,19 @@ export const columns: ColumnDef<UsersSchema>[] = [
     ),
     cell: ({ row }) => (
       <div className='flex space-x-2'>
-        {row.getValue('email_verified_at') ? 
-        <TooltipProvider>
-          <Tooltip>
-            <TooltipTrigger>SIM</TooltipTrigger>
-            <TooltipContent>O email foi verificado aos {formatDate(new Date(row.getValue('email_verified_at')))}</TooltipContent>
-          </Tooltip>
-        </TooltipProvider>
-        :
-        <span>NÃO</span>
-      }
+        {row.getValue('email_verified_at') ? (
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger>SIM</TooltipTrigger>
+              <TooltipContent>
+                O email foi verificado aos{' '}
+                {formatDate(new Date(row.getValue('email_verified_at')))}
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
+        ) : (
+          <span>NÃO</span>
+        )}
       </div>
     ),
   },
@@ -130,7 +133,7 @@ export const columns: ColumnDef<UsersSchema>[] = [
     ),
     cell: ({ row }) => (
       <div className='flex space-x-2'>
-          {row.getValue('fromLegacy') ? "Sim" : "Não" }
+        {row.getValue('fromLegacy') ? 'Sim' : 'Não'}
       </div>
     ),
   },

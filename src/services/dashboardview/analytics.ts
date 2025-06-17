@@ -1,14 +1,14 @@
-import axios from "@/lib/axios";
+import axios from '@/lib/axios'
 
 export interface OverviewAnalytics {
-    total_users: number;
-    total_companies: number;
-    total_concursos: number;
-    total_adjudicacoes: number;
-    new_users_today: number;
+  total_users: number
+  total_companies: number
+  total_concursos: number
+  total_adjudicacoes: number
+  new_users_today: number
 }
 
-export default async function getOverviewAnalytics() : Promise<OverviewAnalytics> {
-    const response = await axios.get("/api/dashboard-stats");
-    return response.data as OverviewAnalytics;
+export default async function getOverviewAnalytics(): Promise<OverviewAnalytics> {
+  const response = await axios.get('/api/dashboard-stats')
+  return response.data as OverviewAnalytics
 }

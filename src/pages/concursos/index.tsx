@@ -10,20 +10,18 @@ import Create from './components/Create'
 import { useSearchParams } from 'react-router-dom'
 
 function ConcursosPage() {
+  const [searchParams, setSearchParams] = useSearchParams(new URLSearchParams())
+  const defaultTab = searchParams.get('current_tab') || 'analytics'
 
-  const [searchParams, setSearchParams] = useSearchParams(new URLSearchParams());
-  const defaultTab = searchParams.get('current_tab') || "analytics";
-
-  function changeTab(val : string){
-    setSearchParams(prev => {
-      prev.set("current_tab", val);
-      return prev;
+  function changeTab(val: string) {
+    setSearchParams((prev) => {
+      prev.set('current_tab', val)
+      return prev
     })
   }
 
   return (
     <Layout>
-
       <Layout.Header sticky>
         <Search />
         <div className='ml-auto flex items-center space-x-4'>
@@ -49,30 +47,34 @@ function ConcursosPage() {
         >
           <div className='w-full overflow-x-auto pb-2'>
             <TabsList>
-              <TabsTrigger onClick={()=>changeTab("analytics")} value='analytics'>Analíticas</TabsTrigger>
-              <TabsTrigger onClick={()=>changeTab("all")} value='all'>Todos Concursos</TabsTrigger>
-              <TabsTrigger onClick={()=>changeTab("create")} value='create'>Criar Concurso</TabsTrigger>
+              <TabsTrigger
+                onClick={() => changeTab('analytics')}
+                value='analytics'
+              >
+                Analíticas
+              </TabsTrigger>
+              <TabsTrigger onClick={() => changeTab('all')} value='all'>
+                Todos Concursos
+              </TabsTrigger>
+              <TabsTrigger onClick={() => changeTab('create')} value='create'>
+                Criar Concurso
+              </TabsTrigger>
             </TabsList>
           </div>
 
           <TabsContent value='analytics'>
-            <Analytics/>
+            <Analytics />
           </TabsContent>
 
           <TabsContent value='all'>
-            <Todos/>
+            <Todos />
           </TabsContent>
 
           <TabsContent value='create'>
-            <Create/>
+            <Create />
           </TabsContent>
-
         </Tabs>
-
-
-
       </Layout.Body>
-
     </Layout>
   )
 }

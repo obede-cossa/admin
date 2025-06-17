@@ -1,7 +1,13 @@
-import axios from "@/lib/axios";
-import { FeedbackStatus } from "@/types/types";
+import axios from '@/lib/axios'
+import { FeedbackStatus } from '@/types/types'
 
-export async function editFeedbackStatus({status, id} : {status: FeedbackStatus, id: number}){
-        const res = await axios.put(`/api/feedback/${id}`, {status});
-        return res.data
+export async function editFeedbackStatus({
+  status,
+  id,
+}: {
+  status: FeedbackStatus
+  id: number
+}) {
+  const res = await axios.put(`/api/feedback/${id}`, { status })
+  return res.data
 }

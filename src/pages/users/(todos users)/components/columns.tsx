@@ -136,6 +136,6 @@ export const columns: ColumnDef<UsersSchema>[] = [
   },
   {
     id: 'actions',
-    cell: ({ row }) => <></>,
+    cell: () => <></>,
   },
 ]

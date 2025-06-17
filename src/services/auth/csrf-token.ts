@@ -11,8 +11,9 @@ export default async function setCsrfToken(){
         console.log(response)
 
         if(status !== 204){
-            const json = await response.json()
-            console.log(json)
+            // const json = await response.json()
+            await response.json()
+            // console.log(json)
         }
         
     } catch (error : any) {

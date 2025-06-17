@@ -5,6 +5,7 @@ import { ErrorProps, Fields } from "@/types/types"
 import { Dispatch, SetStateAction, useEffect, useState, useCallback } from "react"
 import { ConcursoSchema } from "./table/schemas/schema"
 import SearchTable from "./table/Search-Table"
+import { DataTableToolbar } from "./table/data-table-toolbar"
 
 function Todos() {
   const [error, setError]: [ErrorProps, Dispatch<SetStateAction<ErrorProps>>] =
@@ -69,6 +70,7 @@ function Todos() {
     <>
       <div className='-mx-4 flex-1 overflow-auto px-4 py-1 lg:flex-row lg:space-x-12 lg:space-y-0'>
         <DataTable
+          toolbar={DataTableToolbar}
           data={data}
           columns={columns}
           pageDetails={pageDetails}

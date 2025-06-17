@@ -5,6 +5,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { UserNav } from '@/components/user-nav'
 import { useSearchParams } from 'react-router-dom'
 import Analytics from './components/analytics'
+import TodosUsers from './(todos users)/TodosUsers'
 
 function Index() {
 
@@ -57,8 +58,9 @@ function Index() {
             <Analytics/>
           </TabsContent>
 
-          <TabsContent value='manage'>
+          <TabsContent value='all'>
             {/* <Todos/> */}
+            <TodosUsers/>
           </TabsContent>
 
           <TabsContent value='create'>

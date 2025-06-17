@@ -11,7 +11,7 @@ export default async function fetchUser() : Promise<void>{
           }
         });
 
-        console.log(res)
+        // console.log(res)
         const {user } : { user: UserProps } = res.data
         
         if (user.tipo === 'admin') {

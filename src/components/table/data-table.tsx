@@ -24,17 +24,19 @@ import {
 } from '@/components/ui/table'
 
 import { DataTablePagination } from './data-table-pagination'
-import { DataTableToolbar } from './data-table-toolbar'
 import { Fields } from '@/types/types'
+import { Table as TanstackTable } from '@tanstack/react-table'
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[]
   data: TData[]
   pageDetails: Fields
   setPageDetails: React.Dispatch<React.SetStateAction<Fields>>
+  toolbar: (props: { table: TanstackTable<TData> }) => React.ReactNode
 }
 
 export function DataTable<TData, TValue>({
+  toolbar : Toolbar,
   columns,
   data,
   pageDetails,
@@ -78,7 +80,8 @@ export function DataTable<TData, TValue>({
 
   return (
     <div className='space-y-4'>
-      <DataTableToolbar table={table} />
+      <Toolbar table={table}/>
+      {/* <DataTableToolbar table={table} /> */}
       <div className='rounded-md border'>
         <Table>
           <TableHeader>

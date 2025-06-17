@@ -32,15 +32,15 @@ export function ToMarkdownParser({
       remarkPlugins={[remarkGfm]}
       rehypePlugins={[rehypeRaw]}
       components={{
-        table: ({node, ...props}) => (
+        table: ({...props}) => (
           <div className="overflow-x-auto">
             <table className="markdown-table w-full border-collapse border border-gray-200" {...props} />
           </div>
         ),
-        th: ({node, ...props}) => (
+        th: ({...props}) => (
           <th className="border border-gray-200 p-2 bg-gray-100" {...props} />
         ),
-        td: ({node, ...props}) => (
+        td: ({...props}) => (
           <td className="border border-gray-200 p-2" {...props} />
         ),
         input: (props) => {

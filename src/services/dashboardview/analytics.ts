@@ -9,10 +9,6 @@ export interface OverviewAnalytics {
 }
 
 export default async function getOverviewAnalytics() : Promise<OverviewAnalytics> {
-    try {
-        const response = await axios.get("/api/dashboard-stats");
-        return response.data as OverviewAnalytics;
-    } catch (error) {
-        throw error;
-    }
+    const response = await axios.get("/api/dashboard-stats");
+    return response.data as OverviewAnalytics;
 }

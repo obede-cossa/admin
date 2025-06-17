@@ -37,8 +37,8 @@ const categorias : Categoria[] = [
 
 export default function getCategorias(limit: number , type: string) : Categoria[] {
 
-    let arr : Categoria[] = categorias.filter(a => a.type === type)
-    let result: Categoria[] = [];
+    const arr : Categoria[] = categorias.filter(a => a.type === type)
+    const result: Categoria[] = [];
 
     // Limit the array based on the `limit` argument
     const maxItems = Math.min(limit, arr.length); // Cap the limit

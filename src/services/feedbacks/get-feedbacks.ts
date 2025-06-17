@@ -6,10 +6,7 @@ export default async function getFeedbacks(){
         axiosRetryRequest();
 
         const res = await axios.get('/api/feedback')
-        return res.data;
-        
-    } catch (error) {
-        throw error;        
+        return res.data;        
     }finally{
         axiosRetryRequest({retries: 0}); 
     }

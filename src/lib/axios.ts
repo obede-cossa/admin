@@ -9,8 +9,8 @@ const axios = axiosLib.create({
   },
 })
 
-axios.defaults.withCredentials = true // allow sending cookies
-axios.defaults.withXSRFToken = true //
+axios.defaults.withCredentials = true 
+axios.defaults.withXSRFToken = true 
 axios.interceptors.request.use(async (config) => {
   if ((config.method || '').toLowerCase() !== 'get') {
     await axios.get('/sanctum/csrf-cookie').then()
